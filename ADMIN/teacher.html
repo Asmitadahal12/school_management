@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard - Teachers</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome (icons) -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- External CSS -->
+<link rel="stylesheet" href="teachers.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">🏫 Admin Panel</div>
+
+    <div class="nav">
+        <a href="./admin.html" data-section="home"><i class="fas fa-home"></i> Home</a>
+        <a href="./classes.html" data-section="classes"><i class="fas fa-school"></i> Classes</a>
+        <a href="./subjects.html" data-section="subjects"><i class="fas fa-book"></i> Subjects</a>
+        <a href="./teacher.html" data-section="teachers"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="./assign_teachers.html" data-section="assign-teachers"><i class="fas fa-user-plus"></i> Assign Teachers</a>
+        <a href="./students.html" data-section="students"><i class="fas fa-users"></i> Students</a>
+        <a href="./id_card.html" data-section="id-cards"><i class="fas fa-id-card"></i> ID Cards</a>
+        <a href="./parents.html" data-section="parents"><i class="fas fa-user-friends"></i> Parents</a>
+        <a href="./staff.html" data-section="staff"><i class="fas fa-user-tie"></i> Staff</a>
+        <a href="./fees.html" data-section="fees"><i class="fas fa-dollar-sign"></i> Fees</a>
+        <a href="./salary.html" data-section="salary"><i class="fas fa-money-bill-wave"></i> Salary</a>
+        <a href="./exam_routine.html" data-section="exam-routine"><i class="fas fa-calendar-alt"></i> Exam Routine</a>
+        <a href="./notes.html" data-section="notes"><i class="fas fa-sticky-note"></i> Notes</a>
+        <a href="./results.html" data-section="result"><i class="fas fa-chart-line"></i> Result</a>
+        <a href="./report_cards.html" data-section="report-cards"><i class="fas fa-file-alt"></i> Report Cards</a>
+        <a href="./student_attendance.html" data-section="student-attendance"><i class="fas fa-clipboard-check"></i> Student Attendance</a>
+        <a href="./teacher_attendance.html" data-section="teacher-attendance"><i class="fas fa-clipboard-check"></i> Teacher Attendance</a>
+        <a href="./staff_attendance.html" data-section="staff-attendance"><i class="fas fa-clipboard-check"></i> Staff Attendance</a>
+        <a href="./notices.html" data-section="notices"><i class="fas fa-bullhorn"></i> Notices</a>
+        <a href="./complain.html" data-section="complain"><i class="fas fa-exclamation-triangle"></i> Complain</a>
+        <a href="./user_profile.html" data-section="user-profile"><i class="fas fa-user"></i> User Profile</a>
+        <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <input class="search" type="search" placeholder="Search teachers...">
+
+    <div class="profile">
+        <img src="./img/admin.jpg" alt="Admin">
+        <div>
+            <strong>Admin</strong><br>
+            <small>School Administrator</small>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <div class="grid">
+
+        <!-- ADD TEACHER -->
+        <div class="card">
+            <h2>Add Teacher</h2>
+
+            <form id="teacherForm">
+                <div class="form-grid">
+                    <input 
+                        type="text" 
+                        id="teacherName" 
+                        placeholder="Teacher Name"
+                        required
+                    >
+
+                    <input 
+                        type="text" 
+                        id="subject" 
+                        placeholder="Subject"
+                        required
+                    >
+
+                    <select id="class" required>
+                        <option value="">Select Class</option>
+                        <option value="8">Class 8</option>
+                        <option value="9">Class 9</option>
+                        <option value="10">Class 10</option>
+                        <option value="11">Class 11</option>
+                        <option value="12">Class 12</option>
+                    </select>
+
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="Email"
+                        required
+                    >
+
+                    <button type="submit">
+                        <i class="fas fa-plus"></i> Add Teacher
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- TEACHER LIST -->
+        <div class="card">
+            <h2>Teachers List</h2>
+            <div id="teachersList"></div>
+        </div>
+
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// Load teachers when page opens
+document.addEventListener('DOMContentLoaded', loadTeachers);
+
+// Add teacher
+document.getElementById('teacherForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const teacher = {
+        id: Date.now(),
+        teacherName: document.getElementById('teacherName').value,
+        subject: document.getElementById('subject').value,
+        class: document.getElementById('class').value,
+        email: document.getElementById('email').value
+    };
+
+    let list = JSON.parse(localStorage.getItem('teachers')) || [];
+    list.push(teacher);
+    localStorage.setItem('teachers', JSON.stringify(list));
+
+    addTeacher(teacher);
+    this.reset();
+});
+
+// Display saved teachers
+function loadTeachers(){
+    let list = JSON.parse(localStorage.getItem('teachers')) || [];
+    list.forEach(addTeacher);
+}
+
+// Add teacher to UI
+function addTeacher(teacher){
+    const div = document.createElement('div');
+    div.className = 'teacher-item';
+
+    div.innerHTML = `
+        <div class="title">${teacher.teacherName}</div>
+        <div class="meta">
+            Subject: ${teacher.subject} | Class: ${teacher.class} | Email: ${teacher.email}
+        </div>
+        <button class="delete" onclick="deleteTeacher(${teacher.id}, this)">
+            <i class="fas fa-trash"></i> Delete
+        </button>
+    `;
+
+    document.getElementById('teachersList').appendChild(div);
+}
+
+// Delete teacher
+function deleteTeacher(id, btn){
+    let list = JSON.parse(localStorage.getItem('teachers')) || [];
+    list = list.filter(t => t.id !== id);
+
+    localStorage.setItem('teachers', JSON.stringify(list));
+
+    btn.parentElement.remove();
+}
+
+</script>
+
+</body>
+</html>

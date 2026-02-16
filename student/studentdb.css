@@ -1,0 +1,234 @@
+/* GLOBAL STYLES */
+body {
+    margin: 0;
+    background-color: SeaShell;
+    font-family: Arial, sans-serif;
+}
+
+/* FLEX UTILITY */
+.flex {
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    background-color: teal;
+    border-radius: 8px;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+}
+
+/* SIDEBAR LINKS */
+.sidebar {
+    height: 90vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #ffffffcc;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(0, 0, 0, 0.15);
+    color: white;
+    transform: translateX(6px);
+}
+
+/* LOGOUT AT BOTTOM */
+.sidebar .Logout {
+    margin-top: auto;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* HEADER */
+.header {
+    margin-left: 200px;
+    padding: 20px;
+    width: calc(100% - 220px);
+     background-color: #e2cece;
+    
+}
+
+/* SEARCH */
+.search {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search label {
+    display: none;
+}
+
+.search input {
+    width: 300px;
+    height: 40px;
+    border-radius: 20px;
+    border: none;
+    padding-left: 20px;
+    outline: none;
+}
+
+/* PLACEHOLDER */
+.search input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+/* PROFILE */
+.pro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 800px;
+}
+
+.pimg img {
+    border: 2px solid teal;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+}
+
+.pname h5 {
+    margin: 0;
+}
+
+.pname span {
+    font-size: 12px;
+    color: gray;
+}
+
+/* MAIN BOX */
+.box {
+    border: 2px solid teal;
+    background: linear-gradient(135deg, teal, #04564689);
+    width: 75%;
+    margin-top: 10px;
+    height: 250px;
+    border-radius: 20px;
+    margin-left: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.date {
+    font-size: 25px;
+    color: rgba(255, 255, 255, 0.681);
+    margin-left: 30px;
+}
+
+.welcome {
+    font-size: 30px;
+    color: white;
+    margin-left: 20px;
+}
+
+.welcome > span {
+    font-size: 25px;
+    color: rgba(255, 255, 255, 0.779);
+}
+
+.img > img {
+    width: 550px;
+    height: 250px;
+    margin-left: 250px;
+    margin-top: 0;
+}
+
+/* BOX2 / FEE CARD */
+.box2 {
+    border: none;
+    width: 60%;
+    margin-left: 240px;
+    height: auto;
+    margin-top: 20px;
+}
+
+.flex > .card {
+    border: 2px solid white;
+    width: 250px;
+    height: 230px;
+    background: rgba(255, 255, 255, 0.638);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px;
+}
+
+.text i {
+    margin: 20px;
+    font-size: 100px;
+    color: teal;
+}
+ .text>.total{
+ 
+    color: rgba(0, 0, 0, 0.545);
+}
+.box3 {
+    border: none;
+    width:20%;
+    margin-left:0px;
+    height: auto;
+    margin-top: 20px;
+}
+.box3 .see a{
+    font-size: 16px;
+padding-left: 60px;
+    text-decoration: none;
+    color: teal;
+}
+.flex > .card2{
+    border: 3px solid teal;
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.638);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px;
+    
+}
+.card2 img{
+   width: 70px;
+    height: 70px;
+    border-radius: 40px;
+}
+
+.card3{
+        border: 3px solid rgb(255, 255, 255);
+    width: 100%;
+    height: auto;
+    background: rgb(255, 255, 255);
+    border-radius: 8px;
+   
+}
+.card3 p{
+text-align: justify;
+ margin: 10px;
+ color: rgba(0, 0, 0, 0.441);
+}
+.card3 h3{
+text-align: justify;
+ margin: 10px;
+}
+.card3 span{
+   
+ margin: 50px;
+}

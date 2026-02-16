@@ -1,0 +1,246 @@
+/* GLOBAL STYLES */
+body {
+    margin: 0;
+    background-color: SeaShell;
+    font-family: Arial, sans-serif;
+}
+
+/* FLEX UTILITY */
+.flex {
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    background-color: teal;
+    border-radius: 8px;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+}
+
+/* SIDEBAR LINKS */
+.sidebar {
+    height: 90vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #ffffffcc;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(0, 0, 0, 0.15);
+    color: white;
+    transform: translateX(6px);
+}
+
+/* LOGOUT AT BOTTOM */
+.sidebar .Logout {
+    margin-top: auto;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 200px; /* Account for fixed sidebar width */
+    width: calc(100% - 200px);
+}
+
+/* HEADER */
+.header {
+    background-color: #e2cece;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.search input {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    width: 200px;
+    height: 35px;
+}
+
+.pro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pimg img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.pname h5 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.pname span {
+    font-size: 12px;
+    color: #666;
+}
+
+.header h3 {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 35px;
+    color: rgb(3, 9, 81);
+    font-weight: bolder;
+    text-shadow: 2px 3px 4px rgba(7, 0, 0, 0.2);
+}
+
+.boxt {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.boxt .card {
+    border: 2px solid white;
+    width: 250px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.65);
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.boxt .card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+.boxt .card img {
+    width: 200px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.boxt .card h5 {
+    font-size: 15px;
+    margin: 8px 0;
+    color: #222;
+}
+
+.boxt .card p {
+    font-size: 13px;
+    margin: 4px 0;
+    color: #444;
+}
+
+.boxt .card a {
+    color: rgb(4, 53, 96);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.boxt .card a:hover {
+    color: #2c6eb2;
+    text-decoration: underline;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .sidebox {
+        width: 100%;
+        position: relative;
+        height: auto;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .sidebar a {
+        padding: 8px 12px;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .header {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .header h3 {
+        font-size: 28px;
+        margin-top: 15px;
+    }
+
+    .boxt {
+        margin-left: 0;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .boxt .card {
+        width: 90%;
+        max-width: 300px;
+    }
+
+    .search input {
+        width: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h3 {
+        font-size: 24px;
+    }
+
+    .boxt .card {
+        padding: 10px;
+    }
+
+    .boxt .card img {
+        width: 180px;
+        height: 220px;
+    }
+
+    .boxt .card h5 {
+        font-size: 14px;
+    }
+
+    .boxt .card p {
+        font-size: 12px;
+    }
+}

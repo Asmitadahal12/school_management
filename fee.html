@@ -1,0 +1,145 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fee & Billing Management</title>
+<link rel="stylesheet" href="fee.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>💰 Fee & Billing Management</h1>
+
+    <div class="card glass">
+        <h3>Define Fee Structure</h3>
+        <div class="flex">
+            <select id="feeType">
+                <option value="Monthly">Monthly</option>
+                <option value="Yearly">Yearly</option>
+            </select>
+            <input type="number" id="feeAmount" placeholder="Enter Amount">
+            <button onclick="setFee()">Save Fee</button>
+        </div>
+        <p id="feeDisplay" class="highlight"></p>
+    </div>
+
+    <div class="card glass">
+        <h3>Generate Student Bill</h3>
+        <div class="flex">
+            <input type="text" id="studentName" placeholder="Student Name">
+            <button onclick="generateBill()">Generate Bill</button>
+        </div>
+    </div>
+
+    <div class="card glass">
+        <h3>Student Billing Records</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Fee Type</th>
+                    <th>Total Fee</th>
+                    <th>Status</th>
+                    <th>Remaining Fee</th>
+                    <th>Receipt</th>
+                    <th>Pay</th>
+                </tr>
+            </thead>
+            <tbody id="billTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+let feeStructure = JSON.parse(localStorage.getItem("feeStructure")) || null;
+let bills = JSON.parse(localStorage.getItem("bills")) || [];
+
+function setFee(){
+    const type = document.getElementById("feeType").value;
+    const amount = document.getElementById("feeAmount").value;
+
+    if(!amount) return alert("Enter fee amount");
+
+    feeStructure = {type, amount};
+    localStorage.setItem("feeStructure", JSON.stringify(feeStructure));
+    showFee();
+}
+
+function showFee(){
+    if(feeStructure){
+        document.getElementById("feeDisplay").innerText =
+            `Current Fee: ${feeStructure.type} - Rs ${feeStructure.amount}`;
+    }
+}
+
+function generateBill(){
+    if(!feeStructure) return alert("Define fee first!");
+
+    const name = document.getElementById("studentName").value;
+    if(!name) return alert("Enter student name");
+
+    bills.push({
+        name,
+        type: feeStructure.type,
+        total: Number(feeStructure.amount),
+        paidAmount:0
+    });
+
+    localStorage.setItem("bills", JSON.stringify(bills));
+    renderBills();
+}
+
+function payBill(index){
+    const amount = prompt("Enter paid amount:");
+    if(!amount || isNaN(amount)) return alert("Enter valid amount");
+
+    bills[index].paidAmount += Number(amount);
+
+    if(bills[index].paidAmount > bills[index].total){
+        bills[index].paidAmount = bills[index].total;
+    }
+
+    localStorage.setItem("bills", JSON.stringify(bills));
+    renderBills();
+}
+
+function renderBills(){
+    const table = document.getElementById("billTable");
+    table.innerHTML="";
+
+    bills.forEach((bill, i)=>{
+        const remaining = bill.total - bill.paidAmount;
+
+        let status;
+        if(bill.paidAmount === 0) status = '<span class="unpaid">Unpaid</span>';
+        else if(remaining === 0) status = '<span class="paid">Fully Paid</span>';
+        else status = '<span class="balance">Partial</span>';
+
+        table.innerHTML += `
+            <tr>
+                <td>${bill.name}</td>
+                <td>${bill.type}</td>
+                <td>Rs ${bill.total}</td>
+                <td>${status}</td>
+                <td class="balance">Rs ${remaining}</td>
+                <td>${remaining === 0 ? 'Receipt Generated ✅' : '-'}</td>
+                <td>
+                    ${remaining > 0 ? `<button onclick="payBill(${i})">Pay Fee</button>` : ''}
+                </td>
+            </tr>
+        `;
+    });
+}
+
+showFee();
+renderBills();
+</script>
+
+</body>
+</html>
+
+
+

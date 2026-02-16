@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - School Management System</title>
+    <link rel="stylesheet" href="./login.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h2>School Management System</h2>
+            <p>Please login to continue</p>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="role">Login As</label>
+                    <div class="input-icon">
+                        <i class="fas fa-user-tag"></i>
+                        <select id="role" required>
+                            <option value="">Select Role</option>
+                            <option value="student">Student</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit">Login <i class="fas fa-sign-in-alt"></i></button>
+            </form>
+
+            <div class="register-section">
+                <p>Don't have an account? 
+                    <a href="register.html">Register Here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+
+loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const role = document.getElementById('role').value;
+
+    if(!role) {
+        alert('Please select your role.');
+        return;
+    }
+
+    if(username && password){
+        alert(`Logged in as ${role} successfully!`);
+        // Redirect to respective dashboard
+        if(role === 'student') {
+            window.location.href = 'student-dashboard.html';
+        } else if(role === 'teacher') {
+            window.location.href = 'teacher-dashboard.html';
+        } else if(role === 'admin') {
+            window.location.href = 'admin-dashboard.html';
+        }
+    } else {
+        alert('Please enter valid username and password.');
+    }
+});
+
+    </script>
+</body>
+</html>

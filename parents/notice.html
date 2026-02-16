@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./notice.css">
+    <title>Notice Board - Parents Dashboard</title>
+</head>
+<body>
+    <div class="flex">
+        <!-- SIDEBAR -->
+        <div class="sidebox">
+            <div class="sidebar">
+                <a href="./parentsdb.html">Dashboard</a>
+                <a href="./child_subjects.html">View Child's Subject</a>
+                <a href="./teachers.html">Teacher</a>
+                <a href="./homeworks.html">Child's HomeWork</a>
+                <a href="./attendance.html">View Child's Attendance</a>
+                <a href="./result_section.html">View Child's Result</a>
+                <a href="./notice.html">View Notice</a>
+                <a href="./child_fee.html">Child's Fee</a>
+                <a href="./complain.html">Complain</a>
+                <a href="#" class="Logout">Logout</a>
+            </div>
+        </div>
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="flex">
+                <div class="search">
+                    <input type="search" placeholder="search notices">
+                </div>
+                <div class="pro">
+                    <div class="pimg">
+                        <img src="./img/logo.png" alt="profilepic">
+                    </div>
+                    <div class="pname">
+                        <h5> Bhesha Raj Pokharel <br> <span>Parent of Ankita (4th sem)</span></h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="notices" class="dashboard-section notice-section">
+        <div class="top-bar">
+            <h2>📢 Notice Board</h2>
+            <!-- Admin Toggle Button (e.g., to show/hide notices) -->
+            <button class="publish-btn" onclick="toggleNotices()">
+                Toggle Notices
+            </button>
+        </div>
+
+        <div class="notice-content">
+            <!-- Placeholder if no notices -->
+            <div id="notice-placeholder">
+                <p>🚫 No notices available at the moment.<br>Please check back later.</p>
+            </div>
+
+            <!-- Notice List -->
+            <div id="notice-list">
+                <div class="glass-card">
+                    <h3>School Holiday Notice</h3>
+                    <p class="notice-date">Posted on: October 15, 2023</p>
+                    <p>Dear Parents, The school will be closed for Diwali holidays from October 20 to October 30. Classes will resume on November 1. Please ensure your child completes all pending assignments.</p>
+                </div>
+
+                <div class="glass-card">
+                    <h3>Parent-Teacher Meeting</h3>
+                    <p class="notice-date">Posted on: September 25, 2023</p>
+                    <p>We are organizing a Parent-Teacher Meeting on November 5, 2023, from 10 AM to 4 PM. Your presence is highly appreciated to discuss your child's progress.</p>
+                </div>
+
+                <div class="glass-card">
+                    <h3>Fee Payment Reminder</h3>
+                    <p class="notice-date">Posted on: October 10, 2023</p>
+                    <p>Kindly pay the quarterly fees by October 25, 2023, to avoid late fees. Payments can be made online or at the school office.</p>
+                </div>
+
+                <div class="glass-card">
+                    <h3>Annual Sports Day</h3>
+                    <p class="notice-date">Posted on: October 5, 2023</p>
+                    <p>The Annual Sports Day is scheduled for November 15, 2023. All parents are invited to attend and cheer for the students.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Load notice visibility state from browser storage (for admin toggle)
+        let noticesVisible = localStorage.getItem("noticesVisible") !== "false"; // Default to true
+
+        const placeholder = document.getElementById('notice-placeholder');
+        const noticeList = document.getElementById('notice-list');
+
+        function updateView() {
+            if (noticesVisible) {
+                placeholder.style.display = "none";
+                noticeList.style.display = "block";
+            } else {
+                placeholder.style.display = "block";
+                noticeList.style.display = "none";
+            }
+        }
+
+        // Admin toggle for notices
+        function toggleNotices() {
+            noticesVisible = !noticesVisible;
+            localStorage.setItem("noticesVisible", noticesVisible);
+            updateView();
+        }
+
+        // Initial load
+        updateView();
+    </script>
+</body>
+</html>

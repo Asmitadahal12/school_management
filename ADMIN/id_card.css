@@ -1,0 +1,278 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg, #ced6f8 0%, #d0a8f8 100%);
+}
+
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #111827;
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.nav a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    color: #c7d2fe;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: 0.25s;
+}
+
+.nav a:hover, .nav a.active {
+    background: #4338ca;
+    color: white;
+    transform: translateX(5px);
+}
+
+.logout {
+    position: absolute;
+    margin-top: 120px;
+    width: 80%;
+    background: #251b1b;
+    color: white !important;
+    text-align: center;
+}
+
+/* HEADER */
+.header {
+    margin-left: 260px;
+    background: hsla(235, 58%, 27%, 0.95);
+    padding: 20px 30px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    border-radius: 18px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.search {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    width: 240px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 6px 12px;
+    border-radius: 14px;
+}
+
+.profile img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile strong {
+    font-size: 14px;
+}
+
+.profile small {
+    color: #6b7280;
+}
+
+/* MAIN */
+.main{
+    margin-left:260px;
+    padding:35px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+/* FORM GRID */
+.form-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    align-items: end;
+}
+
+input,select{
+    width:100%;
+    padding:11px;
+    border-radius:10px;
+    border:1px solid #e5e7eb;
+    margin-bottom:0;
+}
+
+button{
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:#4f46e5;
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#4338ca;
+}
+
+/* ID CARDS GRID */
+.id-cards-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* ID CARD DESIGN */
+.id-card{
+    background: linear-gradient(135deg, #0b269c 0%, #713ba6 100%);
+    color: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.id-card::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+}
+
+.id-card-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.school-logo{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.id-card-header h3{
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.id-card-body{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.student-photo{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+.student-info p{
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.id-card-footer{
+    margin-top: 15px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.delete{
+    background:#ef4444;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.delete:hover{
+    background:#dc2626;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+    .form-grid{
+        grid-template-columns: 1fr 1fr;
+    }
+    .id-cards-grid{
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px){
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+    .main{
+        margin-left:0;
+    }
+    .header{
+        margin-left:0;
+        flex-direction:column;
+        gap:10px;
+        height:auto;
+    }
+    .form-grid{
+        grid-template-columns: 1fr;
+    }
+}

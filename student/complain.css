@@ -1,0 +1,237 @@
+body {
+    margin: 0;
+    background-color: SeaShell;
+    font-family: Arial, sans-serif;
+}
+
+/* FLEX UTILITY */
+.flex {
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    background-color: teal;
+    border-radius: 8px;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+}
+
+/* SIDEBAR LINKS */
+.sidebar {
+    height: 90vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #ffffffcc;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(0, 0, 0, 0.15);
+    color: white;
+    transform: translateX(6px);
+}
+
+/* LOGOUT AT BOTTOM */
+.sidebar .Logout {
+    margin-top: auto;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 200px; /* Account for fixed sidebar width */
+    width: calc(100% - 200px);
+}
+
+/* HEADER */
+.header {
+    background-color: #e2cece;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+
+
+.search input {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    width: 200px;
+    height: 35px;
+}
+
+.pro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pimg img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.pname h5 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.pname span {
+    font-size: 12px;
+    color: #666;
+}
+
+.dashboard-section {
+    width: 90%;
+    max-width: 800px;
+    padding: 25px;
+    border-radius: 25px;
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    margin: 0 auto; /* Center the section */
+}
+
+.dashboard-section h2 {
+    color: rgb(45, 30, 30);
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+#complainForm {
+    display: flex;
+    box-shadow: 2px black;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#complainForm input,
+#complainForm textarea {
+    padding: 12px;
+    border-radius: 12px;
+    border: 3px solid rgba(248, 226, 226, 0.3);
+    outline: none;
+    font-size: 1rem;
+    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.2);
+    color: rgb(108, 71, 71);
+}
+
+#complainForm input::placeholder,
+#complainForm textarea::placeholder {
+    color: #1b1b1e;
+}
+
+#complainForm button {
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg,#00c6ff,#0072ff);
+    color: rgb(13, 52, 22);
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+#complainForm button:hover {
+    transform: scale(1.05);
+}
+
+.complain-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.complain-item {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    padding: 15px 20px;
+    border-radius: 15px;
+    color: rgb(15, 7, 7);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    text-align: left;
+}
+
+.complain-item .complain-date {
+    float: right;
+    font-size: 0.85rem;
+    color: #020277;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .dashboard-section {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .sidebox {
+        width: 100%;
+        position: relative;
+        height: auto;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .sidebar a {
+        padding: 8px 12px;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .header {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media(max-width:768px){
+    .dashboard-section h2{
+        font-size:1.5rem;
+    }
+    #complainForm input,#complainForm textarea{
+        font-size:0.95rem;
+    }
+    .dashboard-section {
+        padding: 15px;
+    }
+}

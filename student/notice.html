@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard - Notice Board</title>
+<link rel="stylesheet" href="notice.css">
+</head>
+<body>
+<div class="flex">
+
+    <!-- SIDEBAR -->
+    <div class="sidebox">
+        <div class="sidebar">
+            <a href="./studentdb.html">Dashboard</a>
+            <a href="./view_subject.html">View Subject</a>
+            <a href="./teacher.html">Teacher</a>
+            <a href="./homework.html">HomeWork</a>
+            <a href="./attendance.html">View Attendence</a>
+            <a href="./view_result.html">View Result</a>
+            <a href="./notice.html">View Notice</a>
+            <a href="./fee.html">Fee</a>
+            <a href="./complain.html">Complain</a>
+            <a href="#" class="Logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="flex">
+                <div class="search">
+                    <input type="search" placeholder="search" id="search">
+                </div>
+                <div class="pro">
+                    <div class="pimg">
+                        <img src="./img/admin.jpeg" alt="profilepic">
+                    </div>
+                    <div class="pname">
+                        <h5>Ankita Pokharel <br> <span>4th sem</span></h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="dashboard-section notice-section">
+            <h2>📢 Notice Board</h2>
+
+            <!-- Placeholder when no notice is published -->
+            <div id="notice-placeholder">
+                <p>🚫 Notice not published yet. Please check back later.</p>
+            </div>
+
+            <!-- Container for published notices -->
+            <div class="notice-container" id="noticeContainer" style="display:none;">
+                <!-- Notices will be inserted dynamically -->
+            </div>
+
+            <!-- Admin / Teacher button for simulation -->
+            <button class="publish-btn" onclick="publishNotice()"> Notice</button>
+        </section>
+    </div>
+</div>
+
+<script>
+    // Notices array (simulating teacher input)
+    const notices = [
+        {
+            title: "New Result Published",
+            message: "Results for Class 10 are now available. Check your dashboard.",
+            date: "Feb 5, 2026",
+            urgent: true,
+            published: false // Initially not published
+        },
+        {
+            title: "New Notes Added",
+            message: "Math teacher added new notes on Calculus. Please review them.",
+            date: "Feb 4, 2026",
+            urgent: false,
+            published: false // Initially not published
+        }
+    ];
+
+    const noticeContainer = document.getElementById('noticeContainer');
+    const placeholder = document.getElementById('notice-placeholder');
+
+    function renderNotices() {
+        noticeContainer.innerHTML = '';
+        // Filter only published notices
+        const publishedNotices = notices.filter(n => n.published);
+        if(publishedNotices.length === 0){
+            placeholder.style.display = 'block';
+            noticeContainer.style.display = 'none';
+        } else {
+            placeholder.style.display = 'none';
+            noticeContainer.style.display = 'flex';
+            publishedNotices.forEach(notice => {
+                const div = document.createElement('div');
+                div.className = 'notice';
+                if(notice.urgent) div.classList.add('urgent');
+                div.innerHTML = `
+                    <h3>${notice.title}</h3>
+                    <p>${notice.message}</p>
+                    <span class="notice-date">Posted: ${notice.date}</span>
+                `;
+                noticeContainer.appendChild(div);
+            });
+        }
+    }
+
+    // Teacher/Admin publishes a notice (simulate)
+    function publishNotice(){
+        // For demo, we publish all notices
+        notices.forEach(n => n.published = true);
+        renderNotices();
+        alert("Please Click To See Notice ✅");
+    }
+
+    // Initial load
+    renderNotices();
+</script>
+
+</body>
+</html>

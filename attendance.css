@@ -1,0 +1,88 @@
+body {
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:40px 15px;
+    background: linear-gradient(135deg,#0b2545,#dbe9ff);
+}
+
+.dashboard-section {
+    width:95%;
+    max-width:1000px;
+    padding:25px;
+    border-radius:25px;
+    backdrop-filter: blur(18px);
+    background: rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.3);
+    box-shadow:0 10px 40px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+.dashboard-section h2 {
+    color:white;
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.attendance-controls{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.attendance-controls select,
+.attendance-controls button{
+    padding:8px 14px;
+    border-radius:8px;
+    border:none;
+    background: linear-gradient(135deg,#00c6ff,#0072ff);
+    color:rgb(29, 26, 26);
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.student{
+    margin-bottom:25px;
+    background: rgba(255,255,255,0.15);
+    padding:15px;
+    border-radius:15px;
+    color:white;
+}
+
+.calendar{display:flex;flex-direction:column;gap:5px;}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.weekdays div{text-align:center;font-weight:bold;padding:6px 0;background-color: rgba(255,255,255,0.2); border-radius:6px;}
+.day{
+    height:35px; display:flex; justify-content:center; align-items:center;
+    border-radius:6px; border:1px solid rgba(255,255,255,0.3); color:white; font-weight:bold; cursor:pointer;
+    transition: transform 0.2s;
+}
+
+/* Attendance Status Colors */
+.day.present{background-color:#2ecc71;}
+.day.absent{background-color:#e74c3c;}
+.day.inform{background-color:#3b82f6;}
+.day.holiday{background-color:#60a5fa;}
+.day.saturday{background-color:#e74c3c !important;color:white;cursor:default;}
+
+/* Hover effect */
+.day:hover{transform:scale(1.05);transition:transform 0.2s;}
+
+/* Placeholder */
+#attendance-placeholder p{
+    color:white;
+    font-size:1.2rem;
+    padding:20px;
+    background: rgba(0,0,0,0.2);
+    border-radius:12px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .dashboard-section h2{ font-size:1.5rem; }
+    .day{ height:30px; font-size:0.85rem;}
+}

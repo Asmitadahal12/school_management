@@ -1,0 +1,176 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#ededf0;
+    color:#333;
+}
+
+.flex{
+    display:flex;
+}
+
+/* SIDEBAR */
+.sidebox{
+    width:250px;
+    background:#2c3e50;
+    height:100vh;
+    position:fixed;
+    border-radius:15px;
+    padding-top:20px;
+}
+
+.sidebar a{
+    display:block;
+    color:#ecf0f1;
+    text-decoration:none;
+    padding:15px 20px;
+    margin:5px 0;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+    background:#34495e;
+}
+
+.logout{
+    margin-top:auto;
+    background:#2a1614;
+    text-align:center;
+}
+
+/* MAIN CONTENT */
+.main-content{
+    margin-left:250px;
+    padding:20px;
+    width:calc(100% - 250px);
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#f7ddddf1;
+    padding:15px 25px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+.search input{
+    padding:8px 12px;
+    height: 40px;
+    border-radius:12px;
+    border:1px solid #ddd;
+}
+
+.pro{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.pro img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+}
+
+.pro span{
+    color:gray;
+    font-size:13px;
+}
+
+/* DASHBOARD SECTION */
+.dashboard-section{
+    margin-top:20px;
+    padding:20px;
+    background: rgba(255,255,255,0.15);
+    border-radius:20px;
+    backdrop-filter: blur(10px);
+    text-align:center;
+}
+
+/* CALENDAR */
+.calendar { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+}
+
+.weekdays, .days { 
+    display: grid; 
+    grid-template-columns: repeat(7, 1fr); 
+    gap: 8px; 
+}
+
+.weekdays div {
+    text-align: center;
+    font-weight: bold;
+    padding: 8px 0;
+    background-color: #d9e0f0;
+    border-radius: 8px;
+    color: #212142;
+    font-size: 0.9rem;
+}
+
+.day {
+    height: 45px;           /* medium height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.1);
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    background-color: white;
+    transition: transform 0.2s, background-color 0.3s;
+    cursor: pointer;
+    font-size: 1rem;        /* medium text */
+}
+
+/* Hover effect */
+.day:hover { 
+    transform: scale(1.05); 
+}
+
+/* Attendance Status Colors */
+.day.present { background-color: #2ce422; color: white; }
+.day.absent { background-color: #e74c3c; color: white; }
+.day.holiday { background-color: #3b82f6; color: white; }
+.day.inform { background-color: #f39c12; color: white; }
+
+/* Saturday always red */
+.day.saturday { background-color: red !important; color: white; }
+
+/* Buttons */
+.attendance-controls button, #publishBtn{
+    padding:8px 14px;
+    border-radius:8px;
+    border:none;
+    background: linear-gradient(135deg,#00c6ff,#0072ff);
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+.attendance-controls button:hover, #publishBtn:hover{ transform:scale(1.05); }
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+    .main-content{ margin-left:0; width:100%; }
+    .sidebox{ width:100%; position:relative; height:auto; }
+    .sidebar{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:10px; height:auto; padding:10px; }
+    .sidebar a{ padding:8px 12px; font-size:13px; margin-bottom:5px; }
+    .header{ width:100%; margin-left:0; }
+}
+
+@media(max-width:768px){
+    .dashboard-section h2{ font-size:1.5rem; }
+    .day{ height:35px; font-size:0.9rem; }
+}

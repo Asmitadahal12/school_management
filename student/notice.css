@@ -1,0 +1,238 @@
+body {
+    margin: 0;
+    background-color: SeaShell;
+    font-family: Arial, sans-serif;
+}
+
+/* FLEX UTILITY */
+.flex {
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    background-color: teal;
+    border-radius: 8px;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+}
+
+/* SIDEBAR LINKS */
+.sidebar {
+    height: 90vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #ffffffcc;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(0, 0, 0, 0.15);
+    color: white;
+    transform: translateX(6px);
+}
+
+/* LOGOUT AT BOTTOM */
+.sidebar .Logout {
+    margin-top: auto;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 200px; /* Account for fixed sidebar width */
+    width: calc(100% - 200px);
+}
+
+/* HEADER */
+.header {
+    background-color: #e2cece;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.search input {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    width: 200px;
+    height: 35px;
+}
+
+.pro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pimg img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.pname h5 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.pname span {
+    font-size: 12px;
+    color: #666;
+}
+
+.dashboard-section {
+    width: 90%;
+    max-width: 1000px;
+    padding: 25px;
+    border-radius: 25px;
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    margin: 0 auto; /* Center the section */
+}
+
+.dashboard-section h2 {
+    color: rgb(51, 19, 19);
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.notice-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.notice {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    color: #3a2525;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s, background 0.3s;
+}
+
+.notice:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.notice h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    color: #1e1e25;
+}
+
+.notice p {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.notice-date {
+    font-size: 0.85rem;
+    color: #101029;
+}
+
+.notice.urgent {
+    border-left: 5px solid #ef4444;
+}
+
+#notice-placeholder p {
+    color: #2c1010;
+    font-size: 1.2rem;
+}
+
+.publish-btn {
+    margin-top: 25px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg,#00c6ff,#0072ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.publish-btn:hover {
+    transform: scale(1.05);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .dashboard-section {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .sidebox {
+        width: 100%;
+        position: relative;
+        height: auto;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .sidebar a {
+        padding: 8px 12px;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .header {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media(max-width:768px){
+    .dashboard-section h2 {
+        font-size: 1.5rem;
+    }
+
+    .notice h3 {
+        font-size: 1.1rem;
+    }
+
+    .notice {
+        padding: 15px;
+    }
+}

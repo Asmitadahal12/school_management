@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard - Salary</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome (icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- External CSS -->
+<link rel="stylesheet" href="./salary.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+        <i class="fas fa-school"></i>
+        <span>School Admin</span>
+    </div>
+    <div class="nav">
+        <a href="./admin.html"><i class="fas fa-home"></i> Home</a>
+        <a href="./classes.html"><i class="fas fa-school"></i> Classes</a>
+        <a href="./subjects.html"><i class="fas fa-book"></i> Subjects</a>
+        <a href="./teacher.html"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="./assign_teachers.html"><i class="fas fa-user-plus"></i> Assign Teachers</a>
+        <a href="./students.html"><i class="fas fa-users"></i> Students</a>
+        <a href="./id_card.html"><i class="fas fa-id-card"></i> ID Cards</a>
+        <a href="./parents.html"><i class="fas fa-user-friends"></i> Parents</a>
+        <a href="./staff.html"><i class="fas fa-user-tie"></i> Staff</a>
+        <a href="./fees.html"><i class="fas fa-dollar-sign"></i> Fees</a>
+        <a href="./salary.html" class="active"><i class="fas fa-money-bill-wave"></i> Salary</a>
+        <a href="./exam_routine.html"><i class="fas fa-calendar-alt"></i> Exam Routine</a>
+        <a href="./notes.html"><i class="fas fa-sticky-note"></i> Notes</a>
+        <a href="./results.html"><i class="fas fa-chart-line"></i> Results</a>
+        <a href="./report_cards.html"><i class="fas fa-file-alt"></i> Report Cards</a>
+        <a href="./student_attendance.html"><i class="fas fa-clipboard-check"></i> Student Attendance</a>
+        <a href="./teacher_attendance.html"><i class="fas fa-clipboard-check"></i> Teacher Attendance</a>
+        <a href="./staff_attendance.html"><i class="fas fa-clipboard-check"></i> Staff Attendance</a>
+        <a href="./notices.html"><i class="fas fa-bullhorn"></i> Notices</a>
+        <a href="./complain.html"><i class="fas fa-exclamation-triangle"></i> Complain</a>
+        <a href="./user_profile.html"><i class="fas fa-user"></i> User Profile</a>
+        <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <h1>Salary Management</h1>
+        <p>Manage and track employee salaries</p>
+    </div>
+    <div class="header-right">
+        <input class="search" type="search" placeholder="Search salaries...">
+        <div class="profile">
+            <img src="./img/admin.jpg" alt="Admin">
+            <div>
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <div class="container">
+        <!-- ADD SALARY CARD -->
+        <div class="add-card">
+            <div class="card-header">
+                <i class="fas fa-plus-circle"></i>
+                <h2>Add New Salary</h2>
+            </div>
+            <form id="salaryForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="employeeName">Employee Name</label>
+                        <input type="text" id="employeeName" placeholder="Enter employee name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Salary Amount (Rs)</label>
+                        <input type="number" id="amount" placeholder="Enter amount" min="0" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="month">Month</label>
+                        <select id="month" required>
+                            <option value="">Select Month</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="year">Year</label>
+                        <input type="number" id="year" placeholder="e.g., 2023" min="2000" max="2100" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status" required>
+                            <option value="Pending">Pending</option>
+                            <option value="Paid">Paid</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-plus"></i> Add Salary
+                </button>
+            </form>
+        </div>
+
+        <!-- SALARY LIST -->
+        <div class="list-card">
+            <div class="card-header">
+                <i class="fas fa-list"></i>
+                <h2>Salary List</h2>
+                <span id="salaryCount" class="count">0 Salaries</span>
+            </div>
+            <div id="salaryList" class="salary-grid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+// Load salaries when page opens
+document.addEventListener('DOMContentLoaded', loadSalaries);
+
+// Add salary
+document.getElementById('salaryForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const salary = {
+        id: Date.now(),
+        employeeName: document.getElementById('employeeName').value,
+        amount: parseFloat(document.getElementById('amount').value),
+        month: document.getElementById('month').value,
+        year: parseInt(document.getElementById('year').value),
+        status: document.getElementById('status').value
+    };
+
+    let list = JSON.parse(localStorage.getItem('salaries')) || [];
+    list.push(salary);
+    localStorage.setItem('salaries', JSON.stringify(list));
+
+    addSalary(salary);
+    updateSalaryCount();
+    this.reset();
+});
+
+// Display saved salaries
+function loadSalaries(){
+    let list = JSON.parse(localStorage.getItem('salaries')) || [];
+    list.forEach(addSalary);
+    updateSalaryCount();
+}
+
+// Add salary to UI
+function addSalary(salary){
+    const card = document.createElement('div');
+    card.className = 'salary-card';
+    card.setAttribute('data-id', salary.id);
+
+    const statusClass = salary.status.toLowerCase();
+
+    card.innerHTML = `
+        <div class="salary-info">
+            <h3>${salary.employeeName}</h3>
+            <p class="amount">Rs${salary.amount.toFixed(2)}</p>
+            <p class="period">${salary.month} ${salary.year}</p>
+            <span class="status ${statusClass}">${salary.status}</span>
+        </div>
+        <div class="salary-actions">
+            <button class="btn-edit" onclick="editSalary(${salary.id})">
+                <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn-delete" onclick="deleteSalary(${salary.id}, this)">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    `;
+
+    document.getElementById('salaryList').appendChild(card);
+}
+
+// Update salary count
+function updateSalaryCount(){
+    const count = document.querySelectorAll('.salary-card').length;
+    document.getElementById('salaryCount').textContent = `${count} Salaries`;
+}
+
+// Delete salary
+function deleteSalary(id, btn){
+    let list = JSON.parse(localStorage.getItem('salaries')) || [];
+    list = list.filter(s => s.id !== id);
+    localStorage.setItem('salaries', JSON.stringify(list));
+
+    btn.parentElement.remove();
+    updateSalaryCount();
+}
+
+// Edit salary (placeholder - can be expanded)
+function editSalary(id){
+    alert('Edit functionality can be implemented here.');
+}
+
+</script>
+
+</body>
+</html>

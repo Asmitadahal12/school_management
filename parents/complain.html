@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./complain.css">
+    <title>Complain - Parents Dashboard</title>
+</head>
+<body>
+    <div class="flex">
+        <!-- SIDEBAR -->
+        <div class="sidebox">
+            <div class="sidebar">
+                <a href="./parentsdb.html">Dashboard</a>
+                <a href="./child_subjects.html">View Child's Subject</a>
+                <a href="./teachers.html">Teacher</a>
+                <a href="./homeworks.html">Child's HomeWork</a>
+                <a href="./attendance.html">View Child's Attendance</a>
+                <a href="./result_section.html">View Child's Result</a>
+                <a href="./notice.html">View Notice</a>
+                <a href="./child_fee.html">Child's Fee</a>
+                <a href="./complain.html">Complain</a>
+                <a href="#" class="Logout">Logout</a>
+            </div>
+        </div>
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="flex">
+                <div class="search">
+                    <input type="search" placeholder="search complaints">
+                </div>
+                <div class="pro">
+                    <div class="pimg">
+                        <img src="./img/logo.png" alt="profilepic">
+                    </div>
+                    <div class="pname">
+                        <h5> Bhesha Raj Pokharel <br> <span>Parent of Ankita (4th sem)</span></h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="complaints" class="dashboard-section complain-section">
+        <div class="top-bar">
+            <h2>📝 Submit a Complaint</h2>
+            <!-- Admin Toggle Button (e.g., to show/hide complaints) -->
+            <button class="publish-btn" onclick="toggleComplaints()">
+                Toggle Complaints
+            </button>
+        </div>
+
+        <div class="complain-content">
+            <!-- Placeholder if no complaints -->
+            <div id="complain-placeholder">
+                <p>🚫 Complaint section is currently hidden.<br>Please check back later.</p>
+            </div>
+
+            <!-- Complaint Form and List -->
+            <div id="complain-details">
+                <!-- Submit Complaint Form -->
+                <div class="glass-card">
+                    <h3>Submit New Complaint</h3>
+                    <form id="complain-form">
+                        <label for="subject">Subject:</label>
+                        <input type="text" id="subject" name="subject" placeholder="e.g., Teacher Issue" required>
+
+                        <label for="description">Description:</label>
+                        <textarea id="description" name="description" placeholder="Describe your complaint in detail..." rows="5" required></textarea>
+
+                        <button type="submit" class="submit-btn">Submit Complaint</button>
+                    </form>
+                </div>
+
+                <!-- Previous Complaints -->
+                <div class="glass-card">
+                    <h3>Previous Complaints</h3>
+                    <div class="complaint-list">
+                        <div class="complaint-item">
+                            <h4>Issue with Homework Assignment</h4>
+                            <p class="complaint-date">Submitted on: October 10, 2023</p>
+                            <p>The homework was too difficult for the grade level. Status: <strong>Resolved</strong></p>
+                        </div>
+                        <div class="complaint-item">
+                            <h4>Attendance Marking Error</h4>
+                            <p class="complaint-date">Submitted on: September 25, 2023</p>
+                            <p>My child's attendance was marked absent incorrectly. Status: <strong>Under Review</strong></p>
+                        </div>
+                        <div class="complaint-item">
+                            <h4>Fee Payment Issue</h4>
+                            <p class="complaint-date">Submitted on: October 5, 2023</p>
+                            <p>Payment was not reflected in the system. Status: <strong>Resolved</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Load complaint visibility state from browser storage (for admin toggle)
+        let complaintsVisible = localStorage.getItem("complaintsVisible") !== "false"; // Default to true
+
+        const placeholder = document.getElementById('complain-placeholder');
+        const complainDetails = document.getElementById('complain-details');
+
+        function updateView() {
+            if (complaintsVisible) {
+                placeholder.style.display = "none";
+                complainDetails.style.display = "block";
+            } else {
+                placeholder.style.display = "block";
+                complainDetails.style.display = "none";
+            }
+        }
+
+        // Admin toggle for complaints
+        function toggleComplaints() {
+            complaintsVisible = !complaintsVisible;
+            localStorage.setItem("complaintsVisible", complaintsVisible);
+            updateView();
+        }
+
+        // Handle form submission (basic alert for now; replace with AJAX)
+        document.getElementById('complain-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Complaint submitted successfully! We will review it shortly.');
+            // Reset form
+            this.reset();
+        });
+
+        // Initial load
+        updateView();
+    </script>
+</body>
+</html>

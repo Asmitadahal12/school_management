@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="teachers_db.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">📚 Teacher Panel</div>
+
+    <div class="nav">
+        <a href="./teachers_db.html">Dashboard</a>
+        <a href="./attendance.html">Attendance</a>
+        <a href="./marks.html">Marks</a>
+        <a href="./view_notice.html">Notices</a>
+        <a href="./view_exam_notice.html">View Exam Notice</a>
+        <a href="./homework.html">Homework</a>
+        <a href="#" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- HEADER (SEPARATE) -->
+<div class="header">
+    <input class="search" type="search" placeholder="Search homework...">
+
+    <div class="profile">
+        <img src="./img/logo.jpeg" alt="profilepic">
+        <div>
+            <strong>John Doe</strong><br>
+            <small>Math & Science Teacher</small>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN WELCOME BOX -->
+<div class="main">
+    <div class="box">
+        <div class="mainbox">
+            <p class="date">Jan 18, 2026</p>
+            <p class="welcome">Welcome, John! <br> <span>Always Stay Updated</span></p>
+        </div>
+        <div class="img">
+            <img src="./img/teachers.png" alt="welcome-img">
+        </div>
+    </div>
+</div>
+
+<!-- STATS CARDS (Teacher-specific, like fee cards in student dashboard) -->
+<div class="stats-section">
+    <div class="flex">
+        <div class="card">
+            <div class="text">
+                <i class="fa-solid fa-chalkboard-teacher"></i>
+                <p>5</p>
+                <p class="total">Total Classes</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="text">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <p>3</p>
+                <p class="total">Assignments Pending</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="text">
+                <i class="fa-solid fa-users"></i>
+                <p>120</p>
+                <p class="total">Students Enrolled</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- NOTICE SECTION (Simplified, like student notice) -->
+<div class="notice-section">
+    <div class="card3">
+        <h3>Staff Notice</h3>
+        <p>All teachers are requested to submit monthly reports by the end of the week.</p>
+        <span class="see"><a href="#">See More</a></span>
+        <h3>Exam Update</h3>
+        <p>Mid-term exams start next Monday. Ensure students are prepared.</p>
+        <span class="see"><a href="#">See More</a></span>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#d0b8b8,#d8c3fb);
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:260px;
+    border-radius: 10px;
+    height:100vh;
+    background:#111827;
+    color:white;
+    padding:30px 20px;
+    position:fixed;
+    top:0;
+    left:0;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:40px;
+}
+
+.nav a{
+    display:block;
+    padding:12px 15px;
+    margin-bottom:10px;
+    color:#c7d2fe;
+    text-decoration:none;
+    border-radius:12px;
+    transition:0.25s;
+}
+
+.nav a:hover{
+    background:#4338ca;
+    color:white;
+    transform:translateX(5px);
+}
+
+.logout{
+    position:absolute;
+    bottom:250px;
+    width:80%;
+    background-color: #64748b;
+    color:white !important;
+    text-align:center;
+}
+
+/* HEADER */
+.header{
+    margin-left:260px;  /* Added to align with sidebar */
+    border-radius:18px;
+    background:hsla(235,58%,27%,0.95);
+    padding:20px 30px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.search{
+    padding:10px 14px;
+    border-radius:10px;
+    border:none;
+    width:240px;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:white;
+    padding:6px 12px;
+    border-radius:14px;
+}
+
+.profile img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.profile strong{
+    font-size:14px;
+}
+
+.profile small{
+    color:#6b7280;
+}
+
+/* ATTENDANCE */
+.attendance-section{
+    margin-left:250px;
+    padding:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(12px);
+    border-radius:18px;
+    padding:25px;
+}
+
+.controls{
+    display:flex;
+    gap:15px;
+    margin:15px 0;
+    flex-wrap:wrap;
+}
+
+select{
+    padding:8px 12px;
+    border-radius:8px;
+    border:none;
+}
+
+/* ATTENDANCE TABLE */
+.attendance-table{
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.row{
+    display: table-row;
+}
+
+.row.header{
+    background: #f0f0f0;
+    font-weight: bold;
+}
+
+.name, .status{
+    display: table-cell;
+    padding: 10px;
+    border: 1px solid #ddd;
+    vertical-align: middle;
+}
+
+.status{
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.status-btn{
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.present-btn{
+    background: #e6ecff;
+    color: #34c759;
+}
+
+.present-btn.active{
+    background: #34c759;
+    color: white;
+}
+
+.absent-btn{
+    background: #e6ecff;
+    color: #ff3b30;
+}
+
+.absent-btn.active{
+    background: #ff3b30;
+    color: white;
+}
+
+.inform-btn{
+    background: #e6ecff;
+    color: #007aff;
+}
+
+.inform-btn.active{
+    background: #007aff;
+    color: white;
+}
+
+.legend{
+    margin-top:20px;
+    display:flex;
+    gap:15px;
+}
+
+.legend span{
+    padding:6px 12px;
+    border-radius:6px;
+    color:rgb(8, 8, 8);
+}
+
+.save-btn{
+    margin-top:20px;
+    padding:12px 22px;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    background:linear-gradient(135deg,#4e73df,#1cc88a);
+    color:white;
+    cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .sidebar{ display:none; }
+    .header,.attendance-section{ margin-left:0; }
+    .header {
+        flex-direction: column; /* Stack elements vertically on mobile */
+        height: auto;
+        padding: 15px;
+    }
+    .profile {
+        margin-top: 10px; /* Add small margin for spacing */
+    }
+    .attendance-table{
+        display: block;
+    }
+    .row{
+        display: block;
+        margin-bottom: 10px;
+    }
+    .name, .status{
+        display: block;
+        width: 100%;
+    }
+    .status{
+        flex-direction: column;
+        align-items: center;
+    }
+}

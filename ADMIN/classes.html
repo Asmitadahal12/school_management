@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="./classes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">🏫 Admin Panel</div>
+    <div class="nav">
+        <a href="./admin.html" data-section="home"><i class="fas fa-home"></i> Home</a>
+        <a href="./classes.html" data-section="classes"><i class="fas fa-school"></i> Classes</a>
+        <a href="./subjects.html" data-section="subjects"><i class="fas fa-book"></i> Subjects</a>
+        <a href="./teacher.html" data-section="teachers"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="./assign_teachers.html" data-section="assign-teachers"><i class="fas fa-user-plus"></i> Assign Teachers</a>
+        <a href="./students.html" data-section="students"><i class="fas fa-users"></i> Students</a>
+        <a href="./id_card.html" data-section="id-cards"><i class="fas fa-id-card"></i> ID Cards</a>
+        <a href="./parents.html" data-section="parents"><i class="fas fa-user-friends"></i> Parents</a>
+        <a href="./staff.html" data-section="staff"><i class="fas fa-user-tie"></i> Staff</a>
+        <a href="./fees.html" data-section="fees"><i class="fas fa-dollar-sign"></i> Fees</a>
+        <a href="./salary.html" data-section="salary"><i class="fas fa-money-bill-wave"></i> Salary</a>
+        <a href="./exam_routine.html" data-section="exam-routine"><i class="fas fa-calendar-alt"></i> Exam Routine</a>
+        <a href="./notes.html" data-section="notes"><i class="fas fa-sticky-note"></i> Notes</a>
+        <a href="./results.html" data-section="results"><i class="fas fa-chart-line"></i> Results</a>
+        <a href="./report_cards.html" data-section="report-cards"><i class="fas fa-file-alt"></i> Report Cards</a>
+        <a href="./student_attendance.html" data-section="student-attendance"><i class="fas fa-clipboard-check"></i> Student Attendance</a>
+        <a href="./teacher_attendance.html" data-section="teacher-attendance"><i class="fas fa-clipboard-check"></i> Teacher Attendance</a>
+        <a href="./staff_attendance.html" data-section="staff-attendance"><i class="fas fa-clipboard-check"></i> Staff Attendance</a>
+        <a href="./notices.html" data-section="notices"><i class="fas fa-bullhorn"></i> Notices</a>
+        <a href="./complain.html" data-section="complain"><i class="fas fa-exclamation-triangle"></i> Complain</a>
+        <a href="./user_profile.html" data-section="user-profile"><i class="fas fa-user"></i> User Profile</a>
+        <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <input class="search" type="search" placeholder="Search...">
+    <div class="profile">
+        <img src="./img/admin.jpg" alt="profilepic">
+        <div>
+            <strong>Admin</strong><br>
+            <small>School Administrator</small>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <!-- Home Section -->
+    <div id="home" class="section">
+        <h1>Welcome to Admin Dashboard</h1>
+        <p>Overview of the school management system.</p>
+    </div>
+
+    <!-- Classes Section -->
+    <div id="classes" class="section active">
+        <h1>Classes Management</h1>
+        <div class="classes-container">
+            <!-- Add Class Form -->
+            <div class="add-class">
+                <h2>Add New Class</h2>
+                <form id="classForm">
+                    <input type="text" id="className" placeholder="Class Name (e.g., Class 10A)" required>
+                    <input type="text" id="teacher" placeholder="Assigned Teacher" required>
+                    <input type="text" id="subject" placeholder="Main Subject" required>
+                    <input type="text" id="session" placeholder="Session" required>
+                    <button type="submit">Add Class</button>
+                </form>
+            </div>
+            <!-- Classes Grid -->
+            <div class="classes-list">
+                <h2>All Classes</h2>
+                <div id="classesGrid" class="classes-grid"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // Classes Management
+    document.getElementById('classForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const className = document.getElementById('className').value;
+        const teacher = document.getElementById('teacher').value;
+        const subject = document.getElementById('subject').value;
+        const session = document.getElementById('session').value;
+
+        const newClass = {
+            id: Date.now(),
+            name: className,
+            teacher: teacher,
+            subject: subject,
+            session: session
+        };
+
+        let classes = JSON.parse(localStorage.getItem('classes')) || [];
+        classes.push(newClass);
+        localStorage.setItem('classes', JSON.stringify(classes));
+
+        displayClasses();
+        this.reset();
+    });
+
+    function displayClasses() {
+        const classes = JSON.parse(localStorage.getItem('classes')) || [];
+        const gridDiv = document.getElementById('classesGrid');
+        gridDiv.innerHTML = '';
+
+        if (classes.length === 0) {
+            gridDiv.innerHTML = '<p>No classes added yet.</p>';
+            return;
+        }
+
+        classes.forEach(cls => {
+            const classDiv = document.createElement('div');
+            classDiv.className = 'class-card';
+            classDiv.innerHTML = `
+                <h3>${cls.name}</h3>
+                <p><strong>Teacher:</strong> ${cls.teacher}</p>
+                <p><strong>Subject:</strong> ${cls.subject}</p>
+                <p><strong>Session:</strong> ${cls.session}</p>
+                <button onclick="deleteClass(${cls.id})">Delete</button>
+            `;
+            gridDiv.appendChild(classDiv);
+        });
+    }
+
+    function deleteClass(id) {
+        let classes = JSON.parse(localStorage.getItem('classes')) || [];
+        classes = classes.filter(cls => cls.id !== id);
+        localStorage.setItem('classes', JSON.stringify(classes));
+        displayClasses();
+    }
+
+    // Load classes on page load
+    document.addEventListener('DOMContentLoaded', displayClasses);
+</script>
+
+</body>
+</html>

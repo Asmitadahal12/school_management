@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Attendance</title>
+    <link rel="stylesheet" href="attendance.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+
+<body>
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">📚 Teacher Panel</div>
+
+    <div class="nav">
+        <a href="./teachers_db.html">Dashboard</a>
+        <a href="./attendance.html">Attendance</a>
+        <a href="./marks.html">Marks</a>
+        <a href="./view_notice.html">Notices</a>
+        <a href="./view_exam_notice.html">View Exam Notice</a>
+        <a href="./homework.html">Homework</a>
+        <a href="#" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- HEADER (SEPARATE) -->
+<div class="header">
+    <input class="search" type="search" placeholder="Search homework...">
+
+    <div class="profile">
+        <img src="./img/logo.jpeg" alt="profilepic">
+        <div>
+            <strong>John Doe</strong><br>
+            <small>Math & Science Teacher</small>
+        </div>
+    </div>
+</div>
+
+<!-- ATTENDANCE -->
+<div class="attendance-section">
+    <div class="card">
+        <h2>Student Attendance</h2>
+
+        <!-- SELECTORS -->
+        <div class="controls">
+            <select id="classSelect">
+                <option value="">Select Class</option>
+                <option value="10A">Class 10A</option>
+                <option value="10B">Class 10B</option>
+                <option value="9A">Class 9A</option>
+            </select>
+
+            <select id="monthSelect"></select>
+            <select id="yearSelect"></select>
+            <select id="daySelect">
+                <option value="">Select Day</option>
+            </select>
+        </div>
+
+        <div id="students" class="attendance-table">
+            <!-- Table will be generated here -->
+        </div>
+
+        <div class="legend">
+            <span class="present">Present</span>
+            <span class="absent">Absent</span>
+            <span class="inform">Inform</span>
+        </div>
+
+        <button class="save-btn" onclick="saveAttendance()">Save Attendance</button>
+    </div>
+</div>
+
+<script>
+/* STUDENT DATA */
+const studentsData = {
+    "10A": ["Ankita Pokharel","Raj Sharma","Sita Thapa","Ram Prasad"],
+    "10B": ["John Doe","Jane Smith","Bob Johnson","Alice Brown"],
+    "9A": ["Mike Wilson","Sara Davis","Tom Lee","Emma Garcia"]
+};
+
+const classSelect = document.getElementById("classSelect");
+const monthSelect = document.getElementById("monthSelect");
+const yearSelect = document.getElementById("yearSelect");
+const daySelect = document.getElementById("daySelect");
+const studentsDiv = document.getElementById("students");
+
+/* MONTHS */
+const months = ["January","February","March","April","May","June",
+"July","August","September","October","November","December"];
+
+const today = new Date();
+
+/* Populate Month */
+months.forEach((m,i)=>{
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = m;
+    if(i === today.getMonth()) opt.selected = true;
+    monthSelect.appendChild(opt);
+});
+
+/* Populate Year */
+for(let y = today.getFullYear()-1; y <= today.getFullYear()+1; y++){
+    const opt = document.createElement("option");
+    opt.value = y;
+    opt.textContent = y;
+    if(y === today.getFullYear()) opt.selected = true;
+    yearSelect.appendChild(opt);
+}
+
+/* Populate Day based on month and year */
+function populateDays(){
+    daySelect.innerHTML = '<option value="">Select Day</option>';
+    if(!monthSelect.value || !yearSelect.value) return;
+    const month = parseInt(monthSelect.value);
+    const year = parseInt(yearSelect.value);
+    const daysInMonth = new Date(year, month+1, 0).getDate();
+    for(let d=1; d<=daysInMonth; d++){
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d;
+        if(d === today.getDate() && month === today.getMonth() && year === today.getFullYear()) opt.selected = true;
+        daySelect.appendChild(opt);
+    }
+}
+
+[monthSelect, yearSelect].forEach(el => el.addEventListener("change", populateDays));
+populateDays(); // Initial populate
+
+[classSelect, monthSelect, yearSelect, daySelect].forEach(el =>
+    el.addEventListener("change", generateAttendance)
+);
+
+/* Generate Attendance Table */
+function generateAttendance(){
+    studentsDiv.innerHTML = "";
+    if(!classSelect.value || !daySelect.value) return;
+
+    // Create table header
+    const headerRow = document.createElement("div");
+    headerRow.className = "row header";
+    headerRow.innerHTML = `
+        <div class="name">Student Name</div>
+        <div class="status">Status</div>
+    `;
+    studentsDiv.appendChild(headerRow);
+
+    // Create rows for each student
+    studentsData[classSelect.value].forEach(student=>{
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = `
+            <div class="name">${student}</div>
+            <div class="status">
+                <button class="status-btn present-btn" onclick="setStatus(this, 'present')">Present</button>
+                <button class="status-btn absent-btn" onclick="setStatus(this, 'absent')">Absent</button>
+                <button class="status-btn inform-btn" onclick="setStatus(this, 'inform')">Inform</button>
+            </div>
+        `;
+        studentsDiv.appendChild(row);
+    });
+}
+
+/* Set Status */
+function setStatus(btn, status){
+    // Remove active class from all buttons in the same row
+    const row = btn.parentElement;
+    const buttons = row.querySelectorAll('.status-btn');
+    buttons.forEach(b => b.classList.remove('active'));
+
+    // Add active class to the clicked button
+    btn.classList.add('active');
+
+    // Store the status
+    row.dataset.status = status;
+}
+
+function saveAttendance(){
+    if(!classSelect.value || !daySelect.value) {
+        alert("Please select class, month, year, and day.");
+        return;
+    }
+    // Collect all statuses
+    const rows = studentsDiv.querySelectorAll('.row:not(.header)');
+    const attendanceData = {};
+    const selectedDate = `${yearSelect.value}-${String(parseInt(monthSelect.value)+1).padStart(2,'0')}-${String(daySelect.value).padStart(2,'0')}`;
+    rows.forEach(row => {
+        const name = row.querySelector('.name').textContent;
+        const status = row.dataset.status || 'not set';
+        attendanceData[name] = status;
+    });
+    console.log(`Attendance for ${selectedDate}:`, attendanceData); // For debugging, you can send this to server
+    alert("Attendance saved successfully!");
+}
+</script>
+
+</body>
+</html>

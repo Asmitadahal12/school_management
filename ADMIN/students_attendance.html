@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard - Student Attendance</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome (icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- External CSS -->
+<link rel="stylesheet" href="./students_attendance.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+        <i class="fas fa-school"></i>
+        <span>School Admin</span>
+    </div>
+    <div class="nav">
+        <a href="./admin.html"><i class="fas fa-home"></i> Home</a>
+        <a href="./classes.html"><i class="fas fa-school"></i> Classes</a>
+        <a href="./subjects.html"><i class="fas fa-book"></i> Subjects</a>
+        <a href="./teacher.html"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="./assign_teachers.html"><i class="fas fa-user-plus"></i> Assign Teachers</a>
+        <a href="./students.html"><i class="fas fa-users"></i> Students</a>
+        <a href="./id_card.html"><i class="fas fa-id-card"></i> ID Cards</a>
+        <a href="./parents.html"><i class="fas fa-user-friends"></i> Parents</a>
+        <a href="./staff.html"><i class="fas fa-user-tie"></i> Staff</a>
+        <a href="./fees.html"><i class="fas fa-dollar-sign"></i> Fees</a>
+        <a href="./salary.html"><i class="fas fa-money-bill-wave"></i> Salary</a>
+        <a href="./exam_routine.html"><i class="fas fa-calendar-alt"></i> Exam Routine</a>
+        <a href="./notes.html"><i class="fas fa-sticky-note"></i> Notes</a>
+        <a href="./results.html"><i class="fas fa-chart-line"></i> Results</a>
+        <a href="./report_cards.html"><i class="fas fa-file-alt"></i> Report Cards</a>
+        <a href="./student_attendance.html" class="active"><i class="fas fa-clipboard-check"></i> Student Attendance</a>
+        <a href="./teacher_attendance.html"><i class="fas fa-clipboard-check"></i> Teacher Attendance</a>
+        <a href="./staff_attendance.html"><i class="fas fa-clipboard-check"></i> Staff Attendance</a>
+        <a href="./notices.html"><i class="fas fa-bullhorn"></i> Notices</a>
+        <a href="./complain.html"><i class="fas fa-exclamation-triangle"></i> Complain</a>
+        <a href="./user_profile.html"><i class="fas fa-user"></i> User Profile</a>
+        <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <h1>Student Attendance Management</h1>
+        <p>Review teacher-submitted attendance, update if needed, and publish</p>
+    </div>
+    <div class="header-right">
+        <input class="search" type="search" placeholder="Search attendance...">
+        <div class="profile">
+            <img src="./img/admin.jpg" alt="Admin">
+            <div>
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <div class="container">
+        <!-- PENDING ATTENDANCE (Submitted by Teachers) -->
+        <div class="add-card">
+            <div class="card-header">
+                <i class="fas fa-clock"></i>
+                <h2>Pending Attendance (Submitted by Teachers)</h2>
+                <span id="pendingCount" class="count">0 Pending</span>
+            </div>
+            <div id="pendingAttendanceList" class="pending-grid"></div>
+        </div>
+
+        <!-- PUBLISHED ATTENDANCE -->
+        <div class="list-card">
+            <div class="card-header">
+                <i class="fas fa-check-circle"></i>
+                <h2>Published Attendance</h2>
+                <span id="publishedCount" class="count">0 Published</span>
+            </div>
+            <div id="publishedAttendanceList" class="attendance-grid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+// Load attendance when page opens
+document.addEventListener('DOMContentLoaded', loadAttendance);
+
+// Display saved attendance
+function loadAttendance(){
+    let list = JSON.parse(localStorage.getItem('studentAttendance')) || [];
+    list.forEach(attendance => {
+        if (attendance.status === 'Submitted') {
+            addPendingAttendance(attendance);
+        } else if (attendance.status === 'Published') {
+            addPublishedAttendance(attendance);
+        }
+    });
+    updateCounts();
+}
+
+// Add pending attendance (submitted by teachers)
+function addPendingAttendance(attendance){
+    const card = document.createElement('div');
+    card.className = 'pending-card';
+    card.setAttribute('data-id', attendance.id);
+
+    card.innerHTML = `
+        <div class="attendance-info">
+            <h3>${attendance.studentName}</h3>
+            <p class="class">Class: ${attendance.class}</p>
+            <p class="date">Date: ${new Date(attendance.date).toLocaleDateString()}</p>
+            <p class="status">Status: ${attendance.status}</p>
+        </div>
+        <div class="attendance-actions">
+            <button class="btn-edit" onclick="editAttendance(${attendance.id})">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+            <button class="btn-publish" onclick="publishAttendance(${attendance.id})">
+                <i class="fas fa-check"></i> Publish
+            </button>
+            <button class="btn-delete" onclick="deleteAttendance(${attendance.id}, this)">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    `;
+
+    document.getElementById('pendingAttendanceList').appendChild(card);
+}
+
+// Add published attendance
+function addPublishedAttendance(attendance){
+    const card = document.createElement('div');
+    card.className = 'attendance-card';
+    card.setAttribute('data-id', attendance.id);
+
+    const statusClass = attendance.status.toLowerCase();
+
+    card.innerHTML = `
+        <div class="attendance-info">
+            <h3>${attendance.studentName}</h3>
+            <p class="class">Class: ${attendance.class}</p>
+            <p class="date">Date: ${new Date(attendance.date).toLocaleDateString()}</p>
+            <span class="status ${statusClass}">${attendance.status}</span>
+        </div>
+        <div class="attendance-actions">
+            <button class="btn-unpublish" onclick="unpublishAttendance(${attendance.id})">
+                <i class="fas fa-undo"></i> Unpublish
+            </button>
+        </div>
+    `;
+
+    document.getElementById('publishedAttendanceList').appendChild(card);
+}
+
+// Publish attendance
+function publishAttendance(id){
+    let list = JSON.parse(localStorage.getItem('studentAttendance')) || [];
+    const index = list.findIndex(a => a.id === id);
+    if (index !== -1) {
+        list[index].status = 'Published';
+        localStorage.setItem('studentAttendance', JSON.stringify(list));
+        // Move to published
+        const card = document.querySelector(`[data-id="${id}"]`);
+        card.remove();
+        addPublishedAttendance(list[index]);
+        updateCounts();
+    }
+}
+
+// Unpublish attendance
+function unpublishAttendance(id){
+    let list = JSON.parse(localStorage.getItem('studentAttendance')) || [];
+    const index = list.findIndex(a => a.id === id);
+    if (index !== -1) {
+        list[index].status = 'Submitted';
+        localStorage.setItem('studentAttendance', JSON.stringify(list));
+        // Move to pending
+        const card = document.querySelector(`[data-id="${id}"]`);
+        card.remove();
+        addPendingAttendance(list[index]);
+        updateCounts();
+    }
+}
+
+// Edit attendance (placeholder - can be expanded)
+function editAttendance(id){
+    alert('Edit functionality can be implemented here. For now, you can manually update in localStorage or add a modal.');
+}
+
+// Delete attendance
+function deleteAttendance(id, btn){
+    let list = JSON.parse(localStorage.getItem('studentAttendance')) || [];
+    list = list.filter(a => a.id !== id);
+    localStorage.setItem('studentAttendance', JSON.stringify(list));
+
+    btn.closest('.pending-card, .attendance-card').remove();
+    updateCounts();
+}
+
+// Update counts
+function updateCounts(){
+    const pendingCount = document.querySelectorAll('.pending-card').length;
+    const publishedCount = document.querySelectorAll('.attendance-card').length;
+    document.getElementById('pendingCount').textContent = `${pendingCount} Pending`;
+    document.getElementById('publishedCount').textContent = `${publishedCount} Published`;
+}
+
+</script>
+
+</body>
+</html>

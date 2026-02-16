@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard - Staff</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome (icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- External CSS -->
+<link rel="stylesheet" href="./staff.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+        <i class="fas fa-school"></i>
+        <span>School Admin</span>
+    </div>
+    <div class="nav">
+        <a href="./admin.html"><i class="fas fa-home"></i> Home</a>
+        <a href="./classes.html"><i class="fas fa-school"></i> Classes</a>
+        <a href="./subjects.html"><i class="fas fa-book"></i> Subjects</a>
+        <a href="./teacher.html"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="./assign_teachers.html"><i class="fas fa-user-plus"></i> Assign Teachers</a>
+        <a href="./students.html"><i class="fas fa-users"></i> Students</a>
+        <a href="./id_card.html"><i class="fas fa-id-card"></i> ID Cards</a>
+        <a href="./parents.html"><i class="fas fa-user-friends"></i> Parents</a>
+        <a href="./staff.html" class="active"><i class="fas fa-user-tie"></i> Staff</a>
+        <a href="./fees.html"><i class="fas fa-dollar-sign"></i> Fees</a>
+        <a href="./salary.html"><i class="fas fa-money-bill-wave"></i> Salary</a>
+        <a href="./exam_routine.html"><i class="fas fa-calendar-alt"></i> Exam Routine</a>
+        <a href="./notes.html"><i class="fas fa-sticky-note"></i> Notes</a>
+        <a href="./results.html"><i class="fas fa-chart-line"></i> Results</a>
+        <a href="./report_cards.html"><i class="fas fa-file-alt"></i> Report Cards</a>
+        <a href="./students_attendance.html"><i class="fas fa-clipboard-check"></i> Student Attendance</a>
+        <a href="./teacher_attendance.html"><i class="fas fa-clipboard-check"></i> Teacher Attendance</a>
+        <a href="./staff_attendance.html"><i class="fas fa-clipboard-check"></i> Staff Attendance</a>
+        <a href="./notices.html"><i class="fas fa-bullhorn"></i> Notices</a>
+        <a href="./complain.html"><i class="fas fa-exclamation-triangle"></i> Complain</a>
+        <a href="./user_profile.html"><i class="fas fa-user"></i> User Profile</a>
+        <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <h1>Staff Management</h1>
+        <p>Manage school staff members efficiently</p>
+    </div>
+    <div class="header-right">
+        <input class="search" type="search" placeholder="Search staff...">
+        <div class="profile">
+            <img src="./img/admin.jpg" alt="Admin">
+            <div>
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <div class="container">
+        <!-- ADD STAFF CARD -->
+        <div class="add-card">
+            <div class="card-header">
+                <i class="fas fa-user-plus"></i>
+                <h2>Add New Staff</h2>
+            </div>
+            <form id="staffForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="staffName">Full Name</label>
+                        <input type="text" id="staffName" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Role</label>
+                        <input type="text" id="role" placeholder="e.g., Librarian, Janitor" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <input type="text" id="department" placeholder="e.g., Administration" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter email" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-plus"></i> Add Staff Member
+                </button>
+            </form>
+        </div>
+
+        <!-- STAFF LIST -->
+        <div class="list-card">
+            <div class="card-header">
+                <i class="fas fa-users"></i>
+                <h2>Staff Directory</h2>
+                <span id="staffCount" class="count">0 Staff</span>
+            </div>
+            <div id="staffList" class="staff-grid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+// Load staff when page opens
+document.addEventListener('DOMContentLoaded', loadStaff);
+
+// Add staff
+document.getElementById('staffForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const staff = {
+        id: Date.now(),
+        staffName: document.getElementById('staffName').value,
+        role: document.getElementById('role').value,
+        department: document.getElementById('department').value,
+        email: document.getElementById('email').value
+    };
+
+    let list = JSON.parse(localStorage.getItem('staff')) || [];
+    list.push(staff);
+    localStorage.setItem('staff', JSON.stringify(list));
+
+    addStaff(staff);
+    updateStaffCount();
+    this.reset();
+});
+
+// Display saved staff
+function loadStaff(){
+    let list = JSON.parse(localStorage.getItem('staff')) || [];
+    list.forEach(addStaff);
+    updateStaffCount();
+}
+
+// Add staff to UI
+function addStaff(staff){
+    const card = document.createElement('div');
+    card.className = 'staff-card';
+    card.setAttribute('data-id', staff.id);
+
+    card.innerHTML = `
+        <div class="staff-avatar">
+            <i class="fas fa-user-tie"></i>
+        </div>
+        <div class="staff-info">
+            <h3>${staff.staffName}</h3>
+            <p class="role">${staff.role}</p>
+            <p class="department">${staff.department}</p>
+            <p class="email">${staff.email}</p>
+        </div>
+        <div class="staff-actions">
+            <button class="btn-edit" onclick="editStaff(${staff.id})">
+                <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn-delete" onclick="deleteStaff(${staff.id}, this)">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    `;
+
+    document.getElementById('staffList').appendChild(card);
+}
+
+// Update staff count
+function updateStaffCount(){
+    const count = document.querySelectorAll('.staff-card').length;
+    document.getElementById('staffCount').textContent = `${count} Staff`;
+}
+
+// Delete staff
+function deleteStaff(id, btn){
+    let list = JSON.parse(localStorage.getItem('staff')) || [];
+    list = list.filter(s => s.id !== id);
+    localStorage.setItem('staff', JSON.stringify(list));
+
+    btn.closest('.staff-card').remove();
+    updateStaffCount();
+}
+
+// Edit staff (placeholder - can be expanded)
+function editStaff(id){
+    alert('Edit functionality can be implemented here.');
+}
+
+</script>
+
+</body>
+</html>

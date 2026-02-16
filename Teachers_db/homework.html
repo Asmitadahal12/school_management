@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homework Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="homework.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">📚 Teacher Panel</div>
+
+    <div class="nav">
+        <a href="./teachers_db.html">Dashboard</a>
+        <a href="./attendance.html">Attendance</a>
+        <a href="./marks.html">Marks</a>
+        <a href="./view_notice.html">Notices</a>
+        <a href="./view_exam_notice.html">View Exam Notice</a>
+        <a href="./homework.html">Homework</a>
+        <a href="#" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- HEADER (SEPARATE) -->
+<div class="header">
+    <input class="search" type="search" placeholder="Search homework...">
+
+    <div class="profile">
+        <img src="./img/logo.jpeg" alt="profilepic">
+        <div>
+            <strong>John Doe</strong><br>
+            <small>Math & Science Teacher</small>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT (SEPARATE) -->
+<div class="main">
+
+    <div class="grid">
+
+        <!-- FORM -->
+        <div class="card">
+            <h2>Add Homework</h2>
+            <form id="homeworkForm">
+                <input type="number" id="teacherId" placeholder="Teacher ID" required>
+                <select id="class">
+                    <option value="">Select Class (optional)</option>
+                    <option value="10">Class 10</option>
+                    <option value="11">Class 11</option>
+                    <option value="12">Class 12</option>
+                </select>
+                <input type="text" id="title" placeholder="Homework Title" required>
+                <textarea id="description" placeholder="Description" required></textarea>
+                <input type="date" id="dueDate" required>
+                <select id="status">
+                    <option>Assigned</option>
+                    <option>Submitted</option>
+                    <option>Graded</option>
+                </select>
+                <button type="submit">Add Homework</button>
+            </form>
+        </div>
+
+        <!-- LIST -->
+        <div class="card">
+            <h2>Homework List</h2>
+            <div id="homeworkList"></div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+// Load homework
+document.addEventListener('DOMContentLoaded', loadHomework);
+
+document.getElementById('homeworkForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    // Retrieve form values
+    const teacherId = document.getElementById('teacherId').value;
+    const classValue = document.getElementById('class').value;
+    const title = document.getElementById('title').value;
+    const description = document.getElementById('description').value;
+    const dueDate = document.getElementById('dueDate').value;
+    const status = document.getElementById('status').value;
+
+    const hw={
+        id: Date.now(),
+        teacherId: teacherId,
+        class: classValue || 'All Classes',
+        title: title,
+        description: description,
+        dueDate: dueDate,
+        status: status
+    };
+
+    let list = JSON.parse(localStorage.getItem('hw')) || [];
+    list.push(hw);
+    localStorage.setItem('hw', JSON.stringify(list));
+
+    addHomework(hw);
+    this.reset();
+});
+
+function loadHomework(){
+    let list = JSON.parse(localStorage.getItem('hw')) || [];
+    list.forEach(addHomework);
+}
+
+function addHomework(hw){
+    const div = document.createElement('div');
+    div.className = 'homework-item';
+    div.innerHTML = `
+        <div class="title">${hw.title}</div>
+        <div class="meta">Teacher: ${hw.teacherId} | Class: ${hw.class}</div>
+        <div class="meta">Due: ${hw.dueDate} | Status: ${hw.status}</div>
+        <div class="meta">${hw.description}</div>
+        <button class="delete" onclick="deleteHW(${hw.id},this)">Delete</button>
+    `;
+
+    document.getElementById('homeworkList').appendChild(div);
+}
+
+function deleteHW(id, btn){
+    let list = JSON.parse(localStorage.getItem('hw')) || [];
+    list = list.filter(h => h.id !== id);
+    localStorage.setItem('hw', JSON.stringify(list));
+
+    btn.parentElement.remove();
+}
+
+</script>
+
+</body>
+</html>

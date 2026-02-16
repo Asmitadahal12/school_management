@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard - Attendance</title>
+<link rel="stylesheet" href="attendance.css">
+</head>
+<body>
+<section class="dashboard-section attendance-section">
+    <h2>📅 Teacher Dashboard - Attendance</h2>
+
+    <!-- Class selection -->
+    <div class="attendance-controls">
+        <select id="classSelect">
+            <option value="">-- Select Class --</option>
+            <option value="Grade 1">Grade 1</option>
+            <option value="Grade 2">Grade 2</option>
+            <option value="Grade 3">Grade 3</option>
+            <option value="Grade 4">Grade 4</option>
+            <option value="Grade 5">Grade 5</option>
+            <option value="Grade 6">Grade 6</option>
+            <option value="Grade 7">Grade 7</option>
+            <option value="Grade 8">Grade 8</option>
+            <option value="Grade 9">Grade 9</option>
+            <option value="Grade 10">Grade 10</option>
+        </select>
+    </div>
+
+    <div id="attendance-placeholder">
+        <p>🚫 Attendance not published yet. Students cannot view it.</p>
+    </div>
+
+    <div id="attendance-content" style="display:none;">
+        <div class="attendance-controls">
+            <button id="prevMonth">&#8249;</button>
+            <span id="monthYear"></span>
+            <button id="nextMonth">&#8250;</button>
+        </div>
+        <div id="studentsContainer"></div>
+        <button id="publishBtn" onclick="publishAttendance()">📌 Publish Attendance</button>
+    </div>
+</section>
+
+<script>
+const studentsByClass = {
+    "Grade 1": ["Asmita", "Ankita", "Bhumika"],
+    "Grade 2": ["Aakriti", "Asmita", "Isha"],
+    "Grade 3": ["Raj", "Sita", "Hari"],
+    "Grade 4": ["Ram", "Laxmi", "Shyam"],
+    "Grade 5": ["Mina", "Nisha", "Ramesh"],
+    "Grade 6": ["Alok", "Rekha", "Kiran"],
+    "Grade 7": ["Sonal", "Anil", "Rita"],
+    "Grade 8": ["Pratik", "Gita", "Sanjay"],
+    "Grade 9": ["Rohit", "Neha", "Kumar"],
+    "Grade 10": ["Suman", "Pooja", "Ramesh"]
+};
+
+const statusSymbols = {
+    "present": "✔",
+    "absent": "✖",
+    "inform": "ℹ",
+    "holiday": "🏖"
+};
+
+const classSelect = document.getElementById('classSelect');
+const studentsContainer = document.getElementById('studentsContainer');
+const monthYearLabel = document.getElementById('monthYear');
+const attendanceContent = document.getElementById('attendance-content');
+const placeholder = document.getElementById('attendance-placeholder');
+
+let currentDate = new Date();
+let published = localStorage.getItem('attendancePublished') === 'true';
+let attendanceData = JSON.parse(localStorage.getItem('attendanceData')) || {};
+
+function renderCalendar() {
+    const selectedClass = classSelect.value;
+    if (!selectedClass) {
+        studentsContainer.innerHTML = "<p style='color:white;'>Select a class first</p>";
+        monthYearLabel.textContent = "";
+        return;
+    }
+
+    const students = studentsByClass[selectedClass];
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    const daysInMonth = new Date(year, month+1, 0).getDate();
+    const monthKey = `${selectedClass}_${year}-${month+1}`;
+
+    monthYearLabel.textContent = currentDate.toLocaleString('default', {month:'long', year:'numeric'});
+    studentsContainer.innerHTML = "";
+
+    students.forEach(student => {
+        const div = document.createElement('div');
+        div.className = 'student';
+
+        const title = document.createElement('h3');
+        title.textContent = student;
+        div.appendChild(title);
+
+        const calendarDiv = document.createElement('div');
+        calendarDiv.className = 'calendar';
+
+        const weekdaysDiv = document.createElement('div');
+        weekdaysDiv.className='weekdays';
+        ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(day=>{
+            const d = document.createElement('div');
+            d.textContent = day;
+            weekdaysDiv.appendChild(d);
+        });
+        calendarDiv.appendChild(weekdaysDiv);
+
+        const daysDiv = document.createElement('div');
+        daysDiv.className='days';
+
+        const firstDay = new Date(year, month, 1).getDay();
+        for (let i=0; i<firstDay; i++) daysDiv.appendChild(document.createElement('div'));
+
+        for (let d=1; d<=daysInMonth; d++){
+            const dayDiv = document.createElement('div');
+            dayDiv.className='day';
+            dayDiv.textContent = d;
+
+            const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+            const weekday = new Date(year, month, d).getDay();
+
+            if(weekday === 6) dayDiv.classList.add('saturday');
+
+            // dynamically get current status
+            let status = attendanceData[monthKey]?.[student]?.[dateStr];
+            if(status){
+                dayDiv.classList.add(status);
+                dayDiv.textContent = statusSymbols[status];
+            }
+
+            if(!published && weekday !==6){
+                dayDiv.onclick = ()=>{
+                    // recalc current status on click
+                    let currentStatus = attendanceData[monthKey]?.[student]?.[dateStr];
+                    let newStatus;
+                    if(!currentStatus) newStatus="present";
+                    else if(currentStatus==="present") newStatus="absent";
+                    else if(currentStatus==="absent") newStatus="inform";
+                    else if(currentStatus==="inform") newStatus="holiday";
+                    else newStatus=null;
+
+                    if(!attendanceData[monthKey]) attendanceData[monthKey]={};
+                    if(!attendanceData[monthKey][student]) attendanceData[monthKey][student]={};
+
+                    if(newStatus) attendanceData[monthKey][student][dateStr]=newStatus;
+                    else delete attendanceData[monthKey][student][dateStr];
+
+                    localStorage.setItem('attendanceData', JSON.stringify(attendanceData));
+                    renderCalendar();
+                }
+            }
+
+            daysDiv.appendChild(dayDiv);
+        }
+
+        calendarDiv.appendChild(daysDiv);
+        div.appendChild(calendarDiv);
+        studentsContainer.appendChild(div);
+    });
+}
+
+function updateAttendanceBoard(){
+    if(classSelect.value==="") return;
+    attendanceContent.style.display='block';
+    if(published){
+        placeholder.style.display='none';
+    } else {
+        placeholder.style.display='block';
+    }
+    renderCalendar();
+}
+
+function publishAttendance(){
+    published=true;
+    localStorage.setItem('attendancePublished','true');
+    updateAttendanceBoard();
+}
+
+document.getElementById('prevMonth').onclick=()=>{
+    currentDate.setMonth(currentDate.getMonth()-1);
+    renderCalendar();
+};
+document.getElementById('nextMonth').onclick=()=>{
+    currentDate.setMonth(currentDate.getMonth()+1);
+    renderCalendar();
+};
+
+classSelect.addEventListener('change', updateAttendanceBoard);
+
+updateAttendanceBoard();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard - Complain</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome (icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- External CSS -->
+<link rel="stylesheet" href="complain.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+        <i class="fas fa-school"></i>
+        <span>School Admin</span>
+    </div>
+    <div class="nav">
+        <a href="./admin.html"><i class="fas fa-home"></i> Home</a>
+        <a href="./classes.html"><i class="fas fa-school"></i> Classes</a>
+        <a href="./subjects.html"><i class="fas fa-book"></i> Subjects</a>
+        <a href="./teacher.html"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="./assign_teachers.html"><i class="fas fa-user-plus"></i> Assign Teachers</a>
+        <a href="./students.html"><i class="fas fa-users"></i> Students</a>
+        <a href="./id_card.html"><i class="fas fa-id-card"></i> ID Cards</a>
+        <a href="./parents.html"><i class="fas fa-user-friends"></i> Parents</a>
+        <a href="./staff.html"><i class="fas fa-user-tie"></i> Staff</a>
+        <a href="./fees.html"><i class="fas fa-dollar-sign"></i> Fees</a>
+        <a href="./salary.html"><i class="fas fa-money-bill-wave"></i> Salary</a>
+        <a href="./exam_routine.html"><i class="fas fa-calendar-alt"></i> Exam Routine</a>
+        <a href="./notes.html"><i class="fas fa-sticky-note"></i> Notes</a>
+        <a href="./results.html"><i class="fas fa-chart-line"></i> Results</a>
+        <a href="./report_cards.html"><i class="fas fa-file-alt"></i> Report Cards</a>
+        <a href="./student_attendance.html"><i class="fas fa-clipboard-check"></i> Student Attendance</a>
+        <a href="./teacher_attendance.html"><i class="fas fa-clipboard-check"></i> Teacher Attendance</a>
+        <a href="./staff_attendance.html"><i class="fas fa-clipboard-check"></i> Staff Attendance</a>
+        <a href="./notices.html"><i class="fas fa-bullhorn"></i> Notices</a>
+        <a href="./complain.html" class="active"><i class="fas fa-exclamation-triangle"></i> Complain</a>
+        <a href="./user_profile.html"><i class="fas fa-user"></i> User Profile</a>
+        <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <h1>Complain Management</h1>
+        <p>Manage complaints from students, teachers, and admins</p>
+    </div>
+    <div class="header-right">
+        <input class="search" type="search" placeholder="Search complaints..." onkeyup="searchComplaints()">
+        <div class="profile">
+            <img src="./img/admin.jpg" alt="Admin">
+            <div>
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page-layout">
+    <div class="content-wrapper">
+        <!-- SUBMIT COMPLAINT BUTTON -->
+        <button class="add-btn" onclick="toggleForm()"><i class="fas fa-plus"></i> Submit New Complaint</button>
+
+        <!-- SUBMIT COMPLAINT FORM (Hidden by default) -->
+        <div class="submit-complaint" id="complaintForm" style="display: none;">
+            <h2>Submit Complaint</h2>
+            <form id="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="complainantType">Complainant Type:</label>
+                        <select id="complainantType" required>
+                            <option value="">-- Select Type --</option>
+                            <option value="Student">Student</option>
+                            <option value="Teacher">Teacher</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="complainantName">Complainant Name:</label>
+                        <input type="text" id="complainantName" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="againstType">Against (if Admin Complaint):</label>
+                        <select id="againstType">
+                            <option value="">-- Select --</option>
+                            <option value="Student">Student</option>
+                            <option value="Teacher">Teacher</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="againstName">Against Name:</label>
+                        <input type="text" id="againstName">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject:</label>
+                    <input type="text" id="subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description:</label>
+                    <textarea id="description" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Submit</button>
+                    <button type="button" onclick="toggleForm()">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filters">
+            <label for="filterType">Filter by Type:</label>
+            <select id="filterType" onchange="filterComplaints()">
+                <option value="All">All</option>
+                <option value="Student">Student Complaints</option>
+                <option value="Teacher">Teacher Complaints</option>
+                <option value="Admin">Admin Complaints</option>
+            </select>
+            <label for="filterStatus">Filter by Status:</label>
+            <select id="filterStatus" onchange="filterComplaints()">
+                <option value="All">All</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+        </div>
+
+        <!-- COMPLAINTS CARDS -->
+        <div class="complaints-grid" id="complaintsGrid">
+            <!-- Cards will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<script>
+let complaints = [
+    {
+        id: 1,
+        type: "Student",
+        complainant: "Ankita Pokharel",
+        against: "",
+        subject: "Grading Issue",
+        description: "Disagree with the grade in Math.",
+        date: "2023-10-01",
+        status: "Pending"
+    },
+    {
+        id: 2,
+        type: "Teacher",
+        complainant: "Mr. Sharma",
+        against: "",
+        subject: "Teacher Behavior",
+        description: "Complaint about rude behavior.",
+        date: "2023-09-15",
+        status: "Resolved"
+    },
+    {
+        id: 3,
+        type: "Admin",
+        complainant: "Admin",
+        against: "John Doe (Student)",
+        subject: "Facility Problem",
+        description: "Classroom is too cold.",
+        date: "2023-10-05",
+        status: "In Progress"
+    },
+    {
+        id: 4,
+        type: "Student",
+        complainant: "Jane Smith",
+        against: "",
+        subject: "Fee Refund",
+        description: "Request for fee refund due to absence.",
+        date: "2023-09-20",
+        status: "Pending"
+    },
+    {
+        id: 5,
+        type: "Admin",
+        complainant: "Admin",
+        against: "Bob Johnson (Teacher)",
+        subject: "Exam Schedule",
+        description: "Conflict in exam timings.",
+        date: "2023-10-10",
+        status: "Resolved"
+    }
+];
+
+let nextId = 6;
+
+function loadComplaints(filterType = "All", filterStatus = "All", search = "") {
+    const grid = document.getElementById("complaintsGrid");
+    grid.innerHTML = "";
+    let filtered = complaints.filter(c => {
+        const matchesType = filterType === "All" || c.type === filterType;
+        const matchesStatus = filterStatus === "All" || c.status === filterStatus;
+        const matchesSearch = search === "" || c.subject.toLowerCase().includes(search.toLowerCase()) || c.description.toLowerCase().includes(search.toLowerCase()) || c.complainant.toLowerCase().includes(search.toLowerCase());
+        return matchesType && matchesStatus && matchesSearch;
+    });
+    filtered.forEach(complaint => {
+        const card = document.createElement("div");
+        card.className = "complaint-card";
+        card.innerHTML = `
+            <div class="card-header">
+                <h3>${complaint.subject}</h3>
+                <span class="status ${complaint.status.toLowerCase().replace(' ', '-')}">${complaint.status}</span>
+            </div>
+            <div class="card-body">
+                <p><strong>Type:</strong> ${complaint.type}</p>
+                <p><strong>Complainant:</strong> ${complaint.complainant}</p>
+                ${complaint.against ? `<p><strong>Against:</strong> ${complaint.against}</p>` : ''}
+                <p><strong>Description:</strong> ${complaint.description}</p>
+                <p><strong>Date:</strong> ${complaint.date}</p>
+            </div>
+            <div class="card-actions">
+                <button onclick="viewComplaint(${complaint.id})"><i class="fas fa-eye"></i> View</button>
+                <button onclick="resolveComplaint(${complaint.id})"><i class="fas fa-check"></i> Resolve</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function filterComplaints() {
+    const filterType = document.getElementById("filterType").value;
+    const filterStatus = document.getElementById("filterStatus").value;
+    const search = document.querySelector(".search").value;
+    loadComplaints(filterType, filterStatus, search);
+}
+
+function searchComplaints() {
+    filterComplaints();
+}
+
+function toggleForm() {
+    const form = document.getElementById("complaintForm");
+    form.style.display = form.style.display === "none" ? "block" : "none";
+}
+
+function viewComplaint(id) {
+    const complaint = complaints.find(c => c.id === id);
+    alert(`Complaint Details:\n\nType: ${complaint.type}\nComplainant: ${complaint.complainant}\nAgainst: ${complaint.against}\nSubject: ${complaint.subject}\nDescription: ${complaint.description}\nDate: ${complaint.date}\nStatus: ${complaint.status}`);
+}
+
+function resolveComplaint(id) {
+    const complaint = complaints.find(c => c.id === id);
+    complaint.status = "Resolved";
+    filterComplaints();
+    alert(`Complaint ${id} marked as resolved.`);
+}
+
+document.getElementById("form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const type = document.getElementById("complainantType").value;
+    const complainant = document.getElementById("complainantName").value;
+    const againstType = document.getElementById("againstType").value;
+    const againstName = document.getElementById("againstName").value;
+    const subject = document.getElementById("subject").value;
+    const description = document.getElementById("description").value;
+    const against = againstType && againstName ? `${againstName} (${againstType})` : "";
+    const newComplaint = {
+        id: nextId++,
+        type: type,
+        complainant: complainant,
+        against: against,
+        subject: subject,
+        description: description,
+        date: new Date().toISOString().split('T')[0],
+        status: "Pending"
+    };
+    complaints.push(newComplaint);
+    filterComplaints();
+    alert("Complaint submitted successfully!");
+    this.reset();
+    toggleForm();
+});
+
+// Load complaints on page load
+document.addEventListener("DOMContentLoaded", () => loadComplaints());
+</script>
+</body>
+</html>

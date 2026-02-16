@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard - Notices</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome (icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- External CSS -->
+<link rel="stylesheet" href="./notices.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+        <i class="fas fa-school"></i>
+        <span>School Admin</span>
+    </div>
+    <div class="nav">
+        <a href="./admin.html"><i class="fas fa-home"></i> Home</a>
+        <a href="./classes.html"><i class="fas fa-school"></i> Classes</a>
+        <a href="./subjects.html"><i class="fas fa-book"></i> Subjects</a>
+        <a href="./teacher.html"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="./assign_teachers.html"><i class="fas fa-user-plus"></i> Assign Teachers</a>
+        <a href="./students.html"><i class="fas fa-users"></i> Students</a>
+        <a href="./id_card.html"><i class="fas fa-id-card"></i> ID Cards</a>
+        <a href="./parents.html"><i class="fas fa-user-friends"></i> Parents</a>
+        <a href="./staff.html"><i class="fas fa-user-tie"></i> Staff</a>
+        <a href="./fees.html"><i class="fas fa-dollar-sign"></i> Fees</a>
+        <a href="./salary.html"><i class="fas fa-money-bill-wave"></i> Salary</a>
+        <a href="./exam_routine.html"><i class="fas fa-calendar-alt"></i> Exam Routine</a>
+        <a href="./notes.html"><i class="fas fa-sticky-note"></i> Notes</a>
+        <a href="./results.html"><i class="fas fa-chart-line"></i> Results</a>
+        <a href="./report_cards.html"><i class="fas fa-file-alt"></i> Report Cards</a>
+        <a href="./student_attendance.html"><i class="fas fa-clipboard-check"></i> Student Attendance</a>
+        <a href="./teacher_attendance.html"><i class="fas fa-clipboard-check"></i> Teacher Attendance</a>
+        <a href="./staff_attendance.html"><i class="fas fa-clipboard-check"></i> Staff Attendance</a>
+        <a href="./notices.html" class="active"><i class="fas fa-bullhorn"></i> Notices</a>
+        <a href="./complain.html"><i class="fas fa-exclamation-triangle"></i> Complain</a>
+        <a href="./user_profile.html"><i class="fas fa-user"></i> User Profile</a>
+        <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <h1>Notices Management</h1>
+        <p>Create and manage school notices and announcements</p>
+    </div>
+    <div class="header-right">
+        <input class="search" type="search" placeholder="Search notices...">
+        <div class="profile">
+            <img src="./img/admin.jpg" alt="Admin">
+            <div>
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <div class="container">
+        <!-- ADD NOTICE CARD -->
+        <div class="add-card">
+            <div class="card-header">
+                <i class="fas fa-plus-circle"></i>
+                <h2>Add New Notice</h2>
+            </div>
+            <form id="noticeForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="noticeTitle">Title</label>
+                        <input type="text" id="noticeTitle" placeholder="Enter notice title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="General">General</option>
+                            <option value="Class 8">Class 8</option>
+                            <option value="Class 9">Class 9</option>
+                            <option value="Class 10">Class 10</option>
+                            <option value="Class 11">Class 11</option>
+                            <option value="Class 12">Class 12</option>
+                            <option value="Teachers">Teachers</option>
+                            <option value="Staff">Staff</option>
+                            <option value="Parents">Parents</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="noticeContent">Content</label>
+                        <textarea id="noticeContent" placeholder="Enter notice content" rows="4" required></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority" required>
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="noticeDate">Date</label>
+                        <input type="date" id="noticeDate" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-plus"></i> Add Notice
+                </button>
+            </form>
+        </div>
+
+        <!-- NOTICES LIST -->
+        <div class="list-card">
+            <div class="card-header">
+                <i class="fas fa-list"></i>
+                <h2>Notices List</h2>
+                <span id="noticeCount" class="count">0 Notices</span>
+            </div>
+            <div id="noticesList" class="notices-grid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+// Load notices when page opens
+document.addEventListener('DOMContentLoaded', loadNotices);
+
+// Add notice
+document.getElementById('noticeForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const notice = {
+        id: Date.now(),
+        title: document.getElementById('noticeTitle').value,
+        category: document.getElementById('category').value,
+        content: document.getElementById('noticeContent').value,
+        priority: document.getElementById('priority').value,
+        date: document.getElementById('noticeDate').value
+    };
+
+    let list = JSON.parse(localStorage.getItem('notices')) || [];
+    list.push(notice);
+    localStorage.setItem('notices', JSON.stringify(list));
+
+    addNotice(notice);
+    updateNoticeCount();
+    this.reset();
+});
+
+// Display saved notices
+function loadNotices(){
+    let list = JSON.parse(localStorage.getItem('notices')) || [];
+    list.forEach(addNotice);
+    updateNoticeCount();
+}
+
+// Add notice to UI
+function addNotice(notice){
+    const card = document.createElement('div');
+    card.className = 'notice-card';
+    card.setAttribute('data-id', notice.id);
+
+    const priorityClass = notice.priority.toLowerCase();
+
+    card.innerHTML = `
+        <div class="notice-info">
+            <h3>${notice.title}</h3>
+            <p class="category">${notice.category}</p>
+            <p class="content">${notice.content.length > 100 ? notice.content.substring(0, 100) + '...' : notice.content}</p>
+            <p class="date">Date: ${new Date(notice.date).toLocaleDateString()}</p>
+            <span class="priority ${priorityClass}">${notice.priority}</span>
+        </div>
+        <div class="notice-actions">
+            <button class="btn-edit" onclick="editNotice(${notice.id})">
+                <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn-delete" onclick="deleteNotice(${notice.id}, this)">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    `;
+
+    document.getElementById('noticesList').appendChild(card);
+}
+
+// Update notice count
+function updateNoticeCount(){
+    const count = document.querySelectorAll('.notice-card').length;
+    document.getElementById('noticeCount').textContent = `${count} Notices`;
+}
+
+// Delete notice
+function deleteNotice(id, btn){
+    let list = JSON.parse(localStorage.getItem('notices')) || [];
+    list = list.filter(n => n.id !== id);
+    localStorage.setItem('notices', JSON.stringify(list));
+
+    btn.parentElement.remove();
+    updateNoticeCount();
+}
+
+// Edit notice (placeholder - can be expanded)
+function editNotice(id){
+    alert('Edit functionality can be implemented here.');
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,301 @@
+body {
+    margin: 0;
+    background-color: SeaShell;
+    font-family: Arial, sans-serif;
+}
+
+/* FLEX UTILITY */
+.flex {
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    background-color: teal;
+    border-radius: 8px;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+}
+
+/* SIDEBAR LINKS */
+.sidebar {
+    height: 90vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #ffffffcc;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(0, 0, 0, 0.15);
+    color: white;
+    transform: translateX(6px);
+}
+
+/* LOGOUT AT BOTTOM */
+.sidebar .Logout {
+    margin-top: auto;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 200px; /* Account for fixed sidebar width */
+    width: calc(100% - 200px);
+}
+
+/* HEADER */
+.header {
+    background-color: #e2cece;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+
+.search input {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    width: 200px;
+    height: 35px;
+}
+
+.pro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pimg img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.pname h5 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.pname span {
+    font-size: 12px;
+    color: #666;
+}
+
+.dashboard-section {
+    width: 90%;
+    max-width: 1000px;
+    padding: 30px;
+    border-radius: 30px;
+    backdrop-filter: blur(18px);
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    margin: 0 auto; /* Center the section */
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.publish-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    background: linear-gradient(135deg, #47677084, #2b44645b);
+    color: white;
+    transition: 0.3s;
+}
+
+.publish-btn:hover {
+    transform: scale(1.05);
+}
+
+.glass-card {
+    margin-top: 20px;
+    padding: 20px;
+    box-shadow: 2px rgb(24, 21, 18);
+    border-radius: 18px;
+    background: rgba(198, 176, 176, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+#results-placeholder {
+    text-align: center;
+    padding: 60px;
+    font-size: 20px;
+}
+
+.grades-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.grades-table th,
+.grades-table td {
+    padding: 12px;
+}
+
+.grades-table tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.attendance {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.attendance-item {
+    flex: 1;
+    min-width: 120px;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    background: rgba(210, 209, 209, 0.25);
+}
+
+.performance-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    height: 200px;
+    margin-top: 20px;
+}
+
+.chart-bar {
+    flex: 1;
+    height: var(--height);
+   /* background: linear-gradient(180deg, #7dbd76, #cbf3d1); */
+color: #2b2b2b;
+background-color: rgba(4, 85, 85, 0.333);
+
+
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    /* color: #161e0f; */
+    font-weight: bold;
+    padding-bottom: 8px;
+    animation: grow 1s ease;
+}
+
+@keyframes grow {
+    from { height: 0; }
+}
+
+.gpa {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .dashboard-section {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .top-bar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .performance-chart {
+        height: 150px;
+    }
+
+    .sidebox {
+        width: 100%;
+        position: relative;
+        height: auto;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .sidebar a {
+        padding: 8px 12px;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .header {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-section {
+        padding: 20px;
+    }
+
+    .glass-card {
+        padding: 15px;
+    }
+
+    .grades-table th,
+    .grades-table td {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .attendance {
+        flex-direction: column;
+    }
+
+    .attendance-item {
+        min-width: auto;
+    }
+
+    .performance-chart {
+        height: 120px;
+        gap: 10px;
+    }
+
+    .chart-bar {
+        font-size: 12px;
+    }
+}

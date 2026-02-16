@@ -1,0 +1,265 @@
+/* parentdb.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.flex {
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebox {
+    width: 250px;
+    background-color: #0c2b06;
+    height: 100vh;
+    border-radius: 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 20px 0;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar a {
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 15px 20px;
+    margin: 5px 0;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: #34495e;
+}
+
+.sidebar .Logout {
+    margin-top: auto;
+}
+
+/* HEADER */
+.header {
+    width: calc(100% - 250px);
+    border-radius: 15px;
+    margin-left: 250px;
+    background-color: #f7ddddf1;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+}
+
+.search label {
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.search input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 200px;
+}
+
+.pro {
+    display: flex;
+    margin-left: 750px;
+    align-items: center;
+}
+
+.pimg img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.pname h5 {
+    font-size: 16px;
+    color: #333;
+}
+
+.pname span {
+    font-size: 14px;
+    color: #777;
+}
+
+/* MAIN WELCOME BOX */
+.main {
+    margin-left: 250px;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.box {
+    background-color:rgba(238, 184, 184, 0.848);
+    border-radius: 10px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.mainbox .date {
+    font-size: 18px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.mainbox .welcome {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.mainbox .welcome span {
+    font-size: 16px;
+    color: #777;
+}
+
+.img img {
+    width: 400px;
+    height: 200px;
+}
+
+/* FEE INFO */
+.box2 {
+    margin-left: 250px;
+    padding: 20px;
+}
+
+.fee h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.fee .flex {
+    display: flex;
+    gap: 20px;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 10px;
+    width: 180px;
+    height: 180px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    flex: 1;
+}
+
+.card .text i {
+    font-size: 40px;
+    color: #fab1b1f7;
+    margin-bottom: 10px;
+}
+
+.card .text p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.card .text .total {
+    font-size: 18px;
+    color: #777;
+}
+
+/* TEACHER AND NOTICE */
+.box3 {
+    margin-left: 250px;
+    padding: 20px;
+}
+
+.teacher h2, .notice h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.see a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+.teacher .flex {
+    display: flex;
+    gap: 20px;
+}
+
+.card2 {
+    border-radius:60%;
+    padding:0px;
+    text-align: center;
+    flex:1;
+    border: 4px solid rgb(250, 208, 208);
+     color: #fbcfcf;
+}
+
+.card2 img {
+    width: 100px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+   
+}
+
+.notice .card3 {
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.notice h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.notice p {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .sidebox {
+        width: 100%;
+        height: auto;
+        position: static;
+    }
+
+    .header, .main, .box2, .box3 {
+        margin-left: 0;
+    }
+
+    .flex {
+        flex-direction: column;
+    }
+
+    .fee .flex, .teacher .flex {
+        flex-direction: column;
+    }
+}

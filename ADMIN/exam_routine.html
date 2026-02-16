@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard - Exam Routine</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome (icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- External CSS -->
+<link rel="stylesheet" href="exam_routine.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+        <i class="fas fa-school"></i>
+        <span>School Admin</span>
+    </div>
+    <div class="nav">
+        <a href="./admin.html"><i class="fas fa-home"></i> Home</a>
+        <a href="./classes.html"><i class="fas fa-school"></i> Classes</a>
+        <a href="./subjects.html"><i class="fas fa-book"></i> Subjects</a>
+        <a href="./teacher.html"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="./assign_teachers.html"><i class="fas fa-user-plus"></i> Assign Teachers</a>
+        <a href="./students.html"><i class="fas fa-users"></i> Students</a>
+        <a href="./id_card.html"><i class="fas fa-id-card"></i> ID Cards</a>
+        <a href="./parents.html"><i class="fas fa-user-friends"></i> Parents</a>
+        <a href="./staff.html"><i class="fas fa-user-tie"></i> Staff</a>
+        <a href="./fees.html"><i class="fas fa-dollar-sign"></i> Fees</a>
+        <a href="./salary.html"><i class="fas fa-money-bill-wave"></i> Salary</a>
+        <a href="./exam_routine.html" class="active"><i class="fas fa-calendar-alt"></i> Exam Routine</a>
+        <a href="./notes.html"><i class="fas fa-sticky-note"></i> Notes</a>
+        <a href="./results.html"><i class="fas fa-chart-line"></i> Results</a>
+        <a href="./report_cards.html"><i class="fas fa-file-alt"></i> Report Cards</a>
+        <a href="./student_attendance.html"><i class="fas fa-clipboard-check"></i> Student Attendance</a>
+        <a href="./teacher_attendance.html"><i class="fas fa-clipboard-check"></i> Teacher Attendance</a>
+        <a href="./staff_attendance.html"><i class="fas fa-clipboard-check"></i> Staff Attendance</a>
+        <a href="./notices.html"><i class="fas fa-bullhorn"></i> Notices</a>
+        <a href="./complain.html"><i class="fas fa-exclamation-triangle"></i> Complain</a>
+        <a href="./user_profile.html"><i class="fas fa-user"></i> User Profile</a>
+        <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <h1>Exam Routine</h1>
+        <p>View and manage the complete exam schedule</p>
+    </div>
+    <div class="header-right">
+        <input class="search" type="search" placeholder="Search routines...">
+        <div class="profile">
+            <img src="./img/admin.jpg" alt="Admin">
+            <div>
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <div class="container">
+        <!-- ADD EXAM ROUTINE CARD -->
+        <div class="add-card">
+            <div class="card-header">
+                <i class="fas fa-plus-circle"></i>
+                <h2>Add New Exam</h2>
+            </div>
+            <form id="examForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" placeholder="Enter subject name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="class">Class</label>
+                        <select id="class" required>
+                            <option value="">Select Class</option>
+                            <option value="8">Class 8</option>
+                            <option value="9">Class 9</option>
+                            <option value="10">Class 10</option>
+                            <option value="11">Class 11</option>
+                            <option value="12">Class 12</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="examDate">Exam Date</label>
+                        <input type="date" id="examDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="examTime">Exam Time</label>
+                        <input type="time" id="examTime" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="duration">Duration (hours)</label>
+                        <input type="number" id="duration" placeholder="e.g., 2" min="1" max="8" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="room">Room</label>
+                        <input type="text" id="room" placeholder="e.g., Room 101" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-plus"></i> Add Exam
+                </button>
+            </form>
+        </div>
+
+        <!-- EXAM ROUTINE TABLE -->
+        <div class="list-card">
+            <div class="card-header">
+                <i class="fas fa-calendar-check"></i>
+                <h2>Exam Schedule</h2>
+                <span id="examCount" class="count">0 Exams</span>
+            </div>
+            <div class="table-container">
+                <table id="examTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Subject</th>
+                            <th>Class</th>
+                            <th>Duration</th>
+                            <th>Room</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="examTableBody">
+                        <!-- Exams will be added here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+// Load exam routines when page opens
+document.addEventListener('DOMContentLoaded', loadExams);
+
+// Add exam
+document.getElementById('examForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const exam = {
+        id: Date.now(),
+        subject: document.getElementById('subject').value,
+        class: document.getElementById('class').value,
+        examDate: document.getElementById('examDate').value,
+        examTime: document.getElementById('examTime').value,
+        duration: parseInt(document.getElementById('duration').value),
+        room: document.getElementById('room').value
+    };
+
+    let list = JSON.parse(localStorage.getItem('examRoutines')) || [];
+    list.push(exam);
+    localStorage.setItem('examRoutines', JSON.stringify(list));
+
+    addExamToTable(exam);
+    updateExamCount();
+    this.reset();
+});
+
+// Display saved exams
+function loadExams(){
+    let list = JSON.parse(localStorage.getItem('examRoutines')) || [];
+    // Sort by date and time
+    list.sort((a, b) => {
+        const dateA = new Date(a.examDate + ' ' + a.examTime);
+        const dateB = new Date(b.examDate + ' ' + b.examTime);
+        return dateA - dateB;
+    });
+    list.forEach(addExamToTable);
+    updateExamCount();
+}
+
+// Add exam to table
+function addExamToTable(exam){
+    const tbody = document.getElementById('examTableBody');
+    const row = document.createElement('tr');
+    row.setAttribute('data-id', exam.id);
+
+    row.innerHTML = `
+        <td>${new Date(exam.examDate).toLocaleDateString()}</td>
+        <td>${exam.examTime}</td>
+        <td>${exam.subject}</td>
+        <td>Class ${exam.class}</td>
+        <td>${exam.duration} hrs</td>
+        <td>${exam.room}</td>
+        <td>
+            <button class="btn-edit" onclick="editExam(${exam.id})">
+                <i class="fas fa-edit"></i>
+            </button>
+            <button class="btn-delete" onclick="deleteExam(${exam.id}, this)">
+                <i class="fas fa-trash"></i>
+            </button>
+        </td>
+    `;
+
+    tbody.appendChild(row);
+}
+
+// Update exam count
+function updateExamCount(){
+    const count = document.querySelectorAll('#examTableBody tr').length;
+    document.getElementById('examCount').textContent = `${count} Exams`;
+}
+
+// Delete exam
+function deleteExam(id, btn){
+    let list = JSON.parse(localStorage.getItem('examRoutines')) || [];
+    list = list.filter(e => e.id !== id);
+    localStorage.setItem('examRoutines', JSON.stringify(list));
+
+    btn.closest('tr').remove();
+    updateExamCount();
+}
+
+// Edit exam (placeholder - can be expanded)
+function editExam(id){
+    alert('Edit functionality can be implemented here.');
+}
+
+</script>
+
+</body>
+</html>

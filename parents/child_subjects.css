@@ -1,0 +1,212 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#ededf0;
+}
+
+.flex{
+    display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebox{
+    width:250px;
+    border-radius: 20px;
+    height:100vh;
+    background:#2c3e50;
+    position:fixed;
+}
+
+.sidebar{
+    display:flex;
+    border-radius:33px;
+    flex-direction:column;
+    height:100%;
+    padding-top:20px;
+}
+
+.sidebar a{
+    color:#ecf0f1;
+    text-decoration:none;
+    padding:15px 20px;
+    transition:.3s;
+}
+
+.sidebar a:hover{
+    background:#1b1b1b;
+}
+
+.logout{
+    margin-top:auto;
+    background:#e74c3c;
+}
+
+.logout:hover{
+    background:#c0392b;
+}
+
+
+/* MAIN CONTENT */
+
+.main-content{
+    margin-left:250px;
+    width:calc(100% - 250px);
+    padding:20px;
+}
+
+
+/* HEADER */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgb(249, 215, 215);
+    padding:15px 25px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+.search input{
+    padding:8px 12px;
+    height: 40px;
+    border-radius:12px;
+    border:1px solid #ddd;
+}
+
+.pro{
+    display:flex;
+    margin-left: 750px;
+    align-items:center;
+    gap:10px;
+}
+
+.pro img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+}
+
+.pro span{
+    color:gray;
+    font-size:13px;
+}
+
+
+/* TITLE */
+
+.title{
+    margin: 25px 0 20px 5px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #2c3e50;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+
+/* COURSES */
+
+.courses{
+    display:flex;
+    height: 150px;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.course{
+    width:220px;
+    padding:20px;
+    border-radius:18px;
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.course:hover{
+    transform:translateY(-8px);
+}
+
+/* CARD COLORS */
+
+.ux{
+    background:linear-gradient(135deg,#2f3a6a,#8760aec5);
+}
+
+.illus{
+    background:linear-gradient(135deg,#327862be,#4276aa);
+}
+
+.course h3{
+    margin-bottom:6px;
+}
+
+.course p{
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.course span{
+    font-size:13px;
+    opacity:.9;
+}
+
+
+/* ✅ TABLET */
+
+@media(max-width:1024px){
+
+.sidebox{
+    position:relative;
+    width:100%;
+    height:auto;
+}
+
+.main-content{
+    margin-left:0;
+    width:100%;
+}
+
+.flex{
+    flex-direction:column;
+}
+
+.sidebar{
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.sidebar a{
+    padding:10px;
+}
+
+.course{
+    width:45%;
+}
+}
+
+
+/* ✅ MOBILE */
+
+@media(max-width:768px){
+
+.header{
+    flex-direction:column;
+    gap:10px;
+}
+
+.course{
+    width:100%;
+}
+
+.search input{
+    width:100%;
+}
+}

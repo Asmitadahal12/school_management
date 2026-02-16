@@ -1,0 +1,176 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#eaecf4;
+}
+
+/* LAYOUT */
+
+.layout{
+    display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebox{
+    width:250px;
+    border-radius: 20px;
+    height:100vh;
+    background:#0b0d0b;
+    position:fixed;
+}
+
+.sidebar{
+    display:flex;
+    flex-direction:column;
+    height:100%;
+}
+
+.sidebar a{
+    color:white;
+    text-decoration:none;
+    padding:15px 20px;
+    transition:.3s;
+}
+
+.sidebar a:hover{
+    background:#526650;
+}
+
+.logout{
+    margin-top:auto;
+}
+
+/* MAIN */
+
+.main-content{
+    margin-left:250px;
+    width:calc(100% - 250px);
+    padding:20px;
+}
+
+/* HEADER */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgb(250, 217, 217);
+    padding:15px 25px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,.05);
+}
+
+.header input{
+    padding:8px;
+    border-radius:6px;
+    border:1px solid #ddd;
+}
+
+.pro{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.pro img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+}
+
+.pro span{
+    font-size:13px;
+    color:gray;
+}
+
+/* TITLE */
+.title{
+    margin: 25px 0 20px 5px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #3f1709;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* CARDS */
+
+.boxt{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+
+}
+
+.card{
+    width:270px;
+    background:white;
+    padding:15px;
+    border-radius:16px;
+    text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+
+/* ✅ TABLET */
+
+@media(max-width:1024px){
+
+.layout{
+    flex-direction:column;
+}
+
+.sidebox{
+    position:relative;
+    width:100%;
+    height:auto;
+}
+
+.sidebar{
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.main-content{
+    margin-left:0;
+    width:100%;
+}
+
+.card{
+    width:45%;
+}
+
+}
+
+/* ✅ MOBILE */
+
+@media(max-width:768px){
+
+.header{
+    flex-direction:column;
+    gap:10px;
+}
+
+.card{
+    width:100%;
+}
+
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Exam Notice</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+<link rel="stylesheet" href="view_exam_notice.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">📚 Teacher Panel</div>
+
+    <div class="nav">
+        <a href="./teachers_db.html">Dashboard</a>
+        <a href="./attendance.html">Attendance</a>
+        <a href="./marks.html">Marks</a>
+        <a href="./view_notice.html">Notices</a>
+        <a href="./view_exam_notice.html">View Exam Notice</a>
+        <a href="./homework.html">Homework</a>
+        <a href="#" class="logout">Logout</a>
+    </div>
+</div>
+
+
+<!-- HEADER -->
+<div class="header">
+    <h2>Exam Notices</h2>
+    <i class="fa-solid fa-bell"></i>
+</div>
+
+<!-- NOTICE SECTION -->
+<div class="notice-section">
+    <div class="notice-card">
+        <div class="notice-title">Upcoming Examinations</div>
+        <div class="notice-grid" id="examNoticeGrid">
+            <!-- Notices will be generated here -->
+        </div>
+    </div>
+</div>
+
+<script>
+// Sample exam notice data
+const examNotices = [
+    {
+        name: 'First Term Examination',
+        date: 'May 10, 2026',
+        classInfo: 'Class: 9 & 10',
+        time: 'Time: 10:00 AM - 1:00 PM',
+        subjects: 'Subjects: English, Math, Science'
+    },
+    {
+        name: 'Mid-Term Examination',
+        date: 'August 18, 2026',
+        classInfo: 'Class: All Classes',
+        time: 'Time: 11:00 AM - 2:00 PM',
+        subjects: 'Check routine for subject schedule.'
+    },
+    {
+        name: 'Final Board Preparation Test',
+        date: 'January 12, 2027',
+        classInfo: 'Class: Grade 10',
+        time: '',
+        subjects: 'Important for board exam readiness. Attendance is mandatory.'
+    }
+];
+
+const examGrid = document.getElementById('examNoticeGrid');
+
+// Function to render exam notices dynamically
+function renderExamNotices(){
+    examGrid.innerHTML = '';
+    examNotices.forEach((exam, index) => {
+        const card = document.createElement('div');
+        card.className = 'exam-notice';
+        card.innerHTML = `
+            <div class="exam-header">
+                <div class="exam-name">${exam.name}</div>
+                <div class="exam-date">${exam.date}</div>
+            </div>
+            <div class="exam-details">
+                ${exam.classInfo} <br>
+                ${exam.time} <br>
+                ${exam.subjects}
+            </div>
+            <button class="download-btn" onclick="downloadExamNotice(${index})">Download Notice</button>
+        `;
+        examGrid.appendChild(card);
+    });
+}
+
+// Simulated download function
+function downloadExamNotice(index){
+    alert(`Downloading: ${examNotices[index].name}`);
+}
+
+// Render notices on page load
+renderExamNotices();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Notice - Teacher Dashboard</title>
+<link rel="stylesheet" href="./view_notice.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">📚 Teacher Panel</div>
+
+    <div class="nav">
+        <a href="./teachers_db.html">Dashboard</a>
+        <a href="./attendance.html">Attendance</a>
+        <a href="./marks.html">Marks</a>
+        <a href="./view_notice.html">Notices</a>
+        <a href="./view_exam_notice.html">View Exam Notice</a>
+        <a href="./homework.html">Homework</a>
+        <a href="#" class="logout">Logout</a>
+    </div>
+</div>
+
+
+<!-- HEADER -->
+<div class="header">
+    <h2>Notices</h2>
+    <i class="fa-solid fa-bell"></i>
+</div>
+
+<!-- NOTICE SECTION -->
+<div class="notice-section">
+    <div class="notice-card">
+        <div class="notice-title">All Notices</div>
+
+        <div class="notice-grid" id="noticeGrid">
+            <!-- Notices will be generated here -->
+        </div>
+    </div>
+</div>
+
+<script>
+// Sample notice data
+const notices = [
+    {
+        subject: 'Holiday Notice',
+        date: 'Feb 20, 2026',
+        content: 'School will remain closed on Feb 25 due to maintenance work.'
+    },
+    {
+        subject: 'Parent Meeting',
+        date: 'Mar 10, 2026',
+        content: 'Parent-Teacher meeting scheduled on Mar 15 at 10:00 AM in the school auditorium.'
+    },
+    {
+        subject: 'Sports Day',
+        date: 'Apr 05, 2026',
+        content: 'Annual sports day will be held on Apr 12. All students must participate.'
+    }
+];
+
+const noticeGrid = document.getElementById('noticeGrid');
+
+// Function to render notices dynamically
+function renderNotices() {
+    noticeGrid.innerHTML = '';
+    notices.forEach((notice, index) => {
+        const card = document.createElement('div');
+        card.className = 'single-notice';
+        card.innerHTML = `
+            <div class="notice-header">
+                <div class="notice-subject">${notice.subject}</div>
+                <div class="notice-date">${notice.date}</div>
+            </div>
+            <div class="notice-content">${notice.content}</div>
+            <button class="download-btn" onclick="downloadNotice(${index})">Download Notice</button>
+        `;
+        noticeGrid.appendChild(card);
+    });
+}
+
+// Function to simulate download (can be replaced with actual file)
+function downloadNotice(index) {
+    alert(`Downloading: ${notices[index].subject}`);
+}
+
+// Render notices on page load
+renderNotices();
+</script>
+
+</body>
+</html>

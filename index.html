@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="./img/logo.png" alt="Logo">
+        <h3>SchoolMS</h3>
+    </div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#features">Features</a>
+        <a href="#">Contact</a>
+        <a href="login.html" class="btn primary">Login</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Smart School Management System</h1>
+        <p>
+            Manage students, teachers, exams, attendance, and reports
+            with one powerful platform.
+        </p>
+        <div class="hero-buttons">
+            <a href="#features" class="btn primary">Get Started</a>
+            <a href="#features" class="btn secondary">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <h2>Core Features</h2>
+
+    <div class="feature-grid">
+        <div class="feature-box">
+            <h3>Student Management</h3>
+            <p>Complete student profiles, attendance, and performance tracking.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>Teacher Management</h3>
+            <p>Organize teachers, subjects, schedules, and classes.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>Exams & Results</h3>
+            <p>Create exams, publish results, and generate report cards.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>Library System</h3>
+            <p>Manage books, issues, returns, and student records.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 School Management System. All Rights Reserved.
+</footer>
+
+<script>
+/* Smooth Scroll for internal links */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", e => {
+        const targetId = link.getAttribute("href");
+        if (targetId.length > 1) {
+            e.preventDefault();
+            document.querySelector(targetId)
+                .scrollIntoView({ behavior: "smooth" });
+        }
+    });
+});
+
+/* Reveal on Scroll */
+const boxes = document.querySelectorAll(".feature-box");
+const reveal = () => {
+    const trigger = window.innerHeight - 100;
+    boxes.forEach(box => {
+        if (box.getBoundingClientRect().top < trigger) {
+            box.classList.add("show");
+        }
+    });
+};
+window.addEventListener("scroll", reveal);
+reveal();
+
+/* Scroll slightly down if coming from login page */
+window.addEventListener("load", () => {
+    if (window.location.hash === "#loginSuccess") {
+        setTimeout(() => {
+            // Scroll hero section slightly down
+            const heroText = document.querySelector(".hero-text");
+            if (heroText) {
+                heroText.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+        }, 300);
+    }
+});
+</script>
+
+
+</body>
+</html>

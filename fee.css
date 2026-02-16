@@ -1,0 +1,129 @@
+/* ================= CSS (style.css) ================= */
+
+/* Animated gradient background */
+body{
+    font-family: 'Segoe UI', sans-serif;
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2, #6dd5ed);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+    letter-spacing:1px;
+}
+
+/* Glass Morphism Card */
+.glass{
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(14px);
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,0.25);
+    box-shadow:0 8px 32px rgba(0,0,0,0.2);
+}
+
+.card{
+    padding:20px;
+    margin-bottom:25px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform: translateY(-6px);
+}
+
+.flex{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+input, select{
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    background: rgba(255,255,255,0.7);
+}
+
+/* Modern Button */
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background: linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 6px 20px rgba(0,0,0,0.25);
+}
+
+.highlight{
+    color:white;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* Table Glass Style */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+    overflow:hidden;
+    border-radius:12px;
+}
+
+th{
+    background: rgba(0,0,0,0.4);
+    color:white;
+}
+
+th, td{
+    padding:12px;
+    text-align:center;
+    color:white;
+}
+
+tr:nth-child(even){
+    background: rgba(255,255,255,0.08);
+}
+
+tr:nth-child(odd){
+    background: rgba(0,0,0,0.15);
+}
+
+.paid{
+    color:#00ffae;
+    font-weight:bold;
+}
+
+.unpaid{
+    color:#ff6b6b;
+    font-weight:bold;
+}
+
+.balance{
+    color:#ffd166;
+    font-weight:bold;
+}

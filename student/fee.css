@@ -1,0 +1,321 @@
+body {
+    margin: 0;
+    background-color: SeaShell;
+    font-family: Arial, sans-serif;
+}
+
+/* FLEX UTILITY */
+.flex {
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    background-color: teal;
+    border-radius: 8px;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+}
+
+/* SIDEBAR LINKS */
+.sidebar {
+    height: 90vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #ffffffcc;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(0, 0, 0, 0.15);
+    color: white;
+    transform: translateX(6px);
+}
+
+/* LOGOUT AT BOTTOM */
+.sidebar .Logout {
+    margin-top: auto;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 200px; /* Account for fixed sidebar width */
+    width: calc(100% - 200px);
+}
+
+/* HEADER */
+.header {
+    background-color: #e2cece;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.search label {
+    margin-right: 10px;
+    font-weight: 500;
+}
+
+.search input {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    width: 200px;
+    height: 35px;
+}
+
+.pro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pimg img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.pname h5 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.pname span {
+    font-size: 12px;
+    color: #666;
+}
+
+.fee-section {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px;
+}
+
+/* Cards wrapper - Ensure cards stay in the same row */
+.fee-cards {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    justify-content: flex-start;
+}
+
+/* Common fee card */
+.fee-card {
+    width: 250px;
+    height: 220px;
+    border-radius: 15px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Card colors and gradients */
+.total-fee {
+    background: linear-gradient(135deg, teal, teal);
+}
+
+.paid-fee {
+    background: linear-gradient(135deg, DarkGreen, DarkGreen);
+}
+
+.due-fee {
+    background: linear-gradient(135deg, #761004, #8e1407);
+}
+
+.fine-fee {
+    background: linear-gradient(135deg, #530211, #4e0112);
+}
+
+/* Hover effect */
+.fee-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.fee-card .icon i {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.fee-card h3 {
+    font-size: 24px;
+    margin: 5px 0;
+}
+
+.fee-card p {
+    font-size: 14px;
+    margin: 2px 0;
+}
+
+.fee-card .info {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* Progress Bar */
+.fee-progress {
+    margin-top: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.fee-progress h4 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-filled {
+    height: 100%;
+    background: linear-gradient(90deg, DarkGreen, DarkGreen);
+    border-radius: 10px 0 0 10px;
+    transition: width 0.5s ease;
+}
+
+/* Recent Payments Table */
+.recent-payments {
+    margin-top: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.recent-payments h4 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.recent-payments table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.recent-payments th,
+.recent-payments td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.recent-payments thead {
+    background: linear-gradient(135deg, #022740, #022a44);
+    color: white;
+}
+
+.recent-payments tbody tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+.recent-payments tbody tr:hover {
+    background: #f1f1f1;
+}
+
+/* Title */
+.hw-title {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .fee-section {
+        margin-left: 20px;
+    }
+
+    .fee-cards {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .sidebox {
+        width: 100%;
+        position: relative;
+        height: auto;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .sidebar a {
+        padding: 8px 12px;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .header {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .fee-card {
+        width: 90%;
+        max-width: 300px;
+    }
+
+    .fee-cards {
+        gap: 20px;
+    }
+
+    .hw-title {
+        font-size: 24px;
+    }
+} 

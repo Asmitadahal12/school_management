@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard - Attendance</title>
+<link rel="stylesheet" href="attendance.css">
+</head>
+<body>
+<div class="flex">
+
+    <!-- SIDEBAR -->
+    <div class="sidebox">
+        <div class="sidebar">
+            <a href="./studentdb.html">Dashboard</a>
+            <a href="./view_subject.html">View Subject</a>
+            <a href="./teacher.html">Teacher</a>
+            <a href="./homework.html">HomeWork</a>
+            <a href="./attendance.html">View Attendence</a>
+            <a href="./view_result.html">View Result</a>
+            <a href="./notice.html">View Notice</a>
+            <a href="./fee.html">Fee</a>
+            <a href="./complain.html">Complain</a>
+            <a href="#" class="Logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="flex">
+                <div class="search">
+                    <input type="search" placeholder="search" id="search">
+                </div>
+                <div class="pro">
+                    <div class="pimg">
+                        <img src="./img/admin.jpeg" alt="profilepic">
+                    </div>
+                    <div class="pname">
+                        <h5>Ankita Pokharel <br> <span>4th sem</span></h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="dashboard-section attendance-section">
+            <h2>📅 Attendance</h2>
+
+            <!-- Placeholder if attendance not published -->
+            <div id="attendance-placeholder">
+                <p>🚫 Attendance not published yet. Please check back later.</p>
+            </div>
+
+            <!-- Attendance Calendar (hidden initially) -->
+            <div id="attendance-content" style="display:none;">
+                <div class="attendance-controls">
+                    <button id="prevMonth">&#8249;</button>
+                    <span id="monthYear"></span>
+                    <button id="nextMonth">&#8250;</button>
+                </div>
+                <div class="calendar">
+                    <div class="weekdays">
+                        <div>Sun</div><div>Mon</div><div>Tue</div>
+                        <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                    </div>
+                    <div class="days" id="days"></div>
+                </div>
+            </div>
+
+            <!-- Admin/Teacher simulate publish button -->
+            <button id="publishBtn" onclick="publishAttendance()">📌 Publish Attendance</button>
+        </section>
+    </div>
+</div>
+
+<script>
+const daysContainer = document.getElementById('days');
+const monthYearLabel = document.getElementById('monthYear');
+const attendanceContent = document.getElementById('attendance-content');
+const placeholder = document.getElementById('attendance-placeholder');
+let currentDate = new Date();
+
+// Sample attendance data
+const attendanceData = {
+    "2026-01": { "1":"present","2":"absent","3":"present","4":"holiday","5":"present" },
+    "2026-02": { "1":"present","2":"present","3":"absent","4":"present","5":"present","6":"holiday","7":"inform" }
+};
+
+// Check if attendance has been published
+let published = localStorage.getItem('attendancePublished') === 'true';
+
+function renderCalendar() {
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    const monthKey = `${year}-${String(month+1).padStart(2,'0')}`;
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const firstDay = new Date(year, month, 1).getDay();
+
+    monthYearLabel.textContent = currentDate.toLocaleString('default', { month: 'long', year: 'numeric' });
+
+    daysContainer.innerHTML = '';
+
+    // Add empty divs for first day offset
+    for (let i = 0; i < firstDay; i++) daysContainer.appendChild(document.createElement('div'));
+
+    for (let d = 1; d <= daysInMonth; d++) {
+        const div = document.createElement('div');
+        div.className = 'day';
+        div.textContent = d;
+
+        const dateObj = new Date(year, month, d);
+        const weekday = dateObj.getDay();
+
+        // Add Saturday class (always red)
+        if(weekday === 6) div.classList.add('saturday');
+
+        // Set attendance status
+        const status = attendanceData[monthKey]?.[d];
+        if(status){
+            div.classList.add(status);
+            if(status === "present") div.textContent = "✔";
+            else if(status === "absent") div.textContent = "✖";
+            else if(status === "holiday") div.textContent = "🏖";
+            else if(status === "inform") div.textContent = "ℹ";
+        }
+
+        daysContainer.appendChild(div);
+    }
+}
+
+function updateAttendanceBoard() {
+    if(published){
+        placeholder.style.display = 'none';
+        attendanceContent.style.display = 'block';
+        renderCalendar();
+    } else {
+        placeholder.style.display = 'block';
+        attendanceContent.style.display = 'none';
+    }
+}
+
+// Admin/Teacher publishes attendance
+function publishAttendance(){
+    published = true;
+    localStorage.setItem('attendancePublished','true');
+    updateAttendanceBoard();
+}
+
+document.getElementById('prevMonth').onclick = () => {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    if(published) renderCalendar();
+};
+
+document.getElementById('nextMonth').onclick = () => {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    if(published) renderCalendar();
+};
+
+// Initial load
+updateAttendanceBoard();
+</script>
+
+</body>
+</html>

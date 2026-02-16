@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Results</title>
+    <link rel="stylesheet" href="view_result.css">
+</head>
+<body>
+<div class="flex">
+
+    <!-- SIDEBAR -->
+    <div class="sidebox">
+        <div class="sidebar">
+            <a href="./studentdb.html">Dashboard</a>
+            <a href="./view_subject.html">View Subject</a>
+            <a href="./teacher.html">Teacher</a>
+            <a href="./homework.html">HomeWork</a>
+            <a href="./attendance.html">View Attendence</a>
+            <a href="./view_result.html">View Result</a>
+            <a href="./notice.html">View Notice</a>
+            <a href="./fee.html">Fee</a>
+            <a href="./complain.html">Complain</a>
+            <a href="#" class="Logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="flex">
+                <div class="search">
+                    <input type="search" placeholder="search" id="search">
+                </div>
+                <div class="pro">
+                    <div class="pimg">
+                        <img src="./img/admin.jpeg" alt="profilepic">
+                    </div>
+                    <div class="pname">
+                        <h5>Ankita Pokharel <br> <span>4th sem</span></h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="results" class="dashboard-section results-section">
+            <div class="top-bar">
+                <h2>📊 Student Results</h2>
+                <!-- Teacher/Admin Publish Button -->
+                <button class="publish-btn" onclick="togglePublish()">
+                    Click Here
+                </button>
+            </div>
+
+            <div class="results-content">
+                <!-- Hidden Until Published -->
+                <div id="results-placeholder">
+                    <p>🚫 Results not published yet.<br>Please check back later.</p>
+                </div>
+
+                <!-- Published Results -->
+                <div id="published-results">
+                    <!-- Grade Card -->
+                    <div class="glass-card">
+                        <h3>Grade Report</h3>
+                        <table class="grades-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Grade</th>
+                                    <th>Percentage</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mathematics</td>
+                                    <td>A</td>
+                                    <td>95%</td>
+                                    <td>Excellent</td>
+                                </tr>
+                                <tr>
+                                    <td>Science</td>
+                                    <td>B+</td>
+                                    <td>88%</td>
+                                    <td>Good</td>
+                                </tr>
+                                <tr>
+                                    <td>English</td>
+                                    <td>A-</td>
+                                    <td>92%</td>
+                                    <td>Very Good</td>
+                                </tr>
+                                <tr>
+                                    <td>History</td>
+                                    <td>B</td>
+                                    <td>85%</td>
+                                    <td>Satisfactory</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Attendance -->
+                    <div class="glass-card">
+                        <h3>Attendance Summary</h3>
+                        <div class="attendance">
+                            <div class="attendance-item">Total Days<br><strong>180</strong></div>
+                            <div class="attendance-item">Present<br><strong>165</strong></div>
+                            <div class="attendance-item">Absent<br><strong>15</strong></div>
+                            <div class="attendance-item">Rate<br><strong>92%</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Chart -->
+                    <div class="glass-card">
+                        <h3>Performance Overview</h3>
+                        <div class="performance-chart">
+                            <div class="chart-bar" style="--height:95%">Math</div>
+                            <div class="chart-bar" style="--height:88%">Sci</div>
+                            <div class="chart-bar" style="--height:92%">Eng</div>
+                            <div class="chart-bar" style="--height:85%">Hist</div>
+                        </div>
+                        <p class="gpa">Overall GPA: <strong>3.8 / 4.0</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+// Load publish state from browser storage
+let resultsPublished = localStorage.getItem("resultsPublished") === "true";
+
+const placeholder = document.getElementById('results-placeholder');
+const publishedResults = document.getElementById('published-results');
+
+function updateView(){
+    if(resultsPublished){
+        placeholder.style.display = "none";
+        publishedResults.style.display = "block";
+    }else{
+        placeholder.style.display = "block";
+        publishedResults.style.display = "none";
+    }
+}
+
+// Teacher/Admin toggle
+function togglePublish(){
+    resultsPublished = !resultsPublished;
+    localStorage.setItem("resultsPublished", resultsPublished);
+    updateView();
+}
+
+// Initial load
+updateView();
+</script>
+
+</body>
+</html>

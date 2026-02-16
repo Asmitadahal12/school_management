@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard - Fees</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome (icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- External CSS -->
+<link rel="stylesheet" href="fees.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+        <i class="fas fa-school"></i>
+        <span>School Admin</span>
+    </div>
+    <div class="nav">
+        <a href="./admin.html"><i class="fas fa-home"></i> Home</a>
+        <a href="./classes.html"><i class="fas fa-school"></i> Classes</a>
+        <a href="./subjects.html"><i class="fas fa-book"></i> Subjects</a>
+        <a href="./teacher.html"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="./assign_teachers.html"><i class="fas fa-user-plus"></i> Assign Teachers</a>
+        <a href="./students.html"><i class="fas fa-users"></i> Students</a>
+        <a href="./id_card.html"><i class="fas fa-id-card"></i> ID Cards</a>
+        <a href="./parents.html"><i class="fas fa-user-friends"></i> Parents</a>
+        <a href="./staff.html"><i class="fas fa-user-tie"></i> Staff</a>
+        <a href="./fees.html" class="active"><i class="fas fa-dollar-sign"></i> Fees</a>
+        <a href="./salary.html"><i class="fas fa-money-bill-wave"></i> Salary</a>
+        <a href="./exam_routine.html"><i class="fas fa-calendar-alt"></i> Exam Routine</a>
+        <a href="./notes.html"><i class="fas fa-sticky-note"></i> Notes</a>
+        <a href="./results.html"><i class="fas fa-chart-line"></i> Results</a>
+        <a href="./report_cards.html"><i class="fas fa-file-alt"></i> Report Cards</a>
+        <a href="./student_attendance.html"><i class="fas fa-clipboard-check"></i> Student Attendance</a>
+        <a href="./teacher_attendance.html"><i class="fas fa-clipboard-check"></i> Teacher Attendance</a>
+        <a href="./staff_attendance.html"><i class="fas fa-clipboard-check"></i> Staff Attendance</a>
+        <a href="./notices.html"><i class="fas fa-bullhorn"></i> Notices</a>
+        <a href="./complain.html"><i class="fas fa-exclamation-triangle"></i> Complain</a>
+        <a href="./user_profile.html"><i class="fas fa-user"></i> User Profile</a>
+        <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <h1>Fees Management</h1>
+        <p>Track and manage student fees</p>
+    </div>
+    <div class="header-right">
+        <input class="search" type="search" placeholder="Search fees...">
+        <div class="profile">
+            <img src="./img/admin.jpg" alt="Admin">
+            <div>
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <div class="container">
+        <!-- ADD FEE CARD -->
+        <div class="add-card">
+            <div class="card-header">
+                <i class="fas fa-plus-circle"></i>
+                <h2>Add New Fee</h2>
+            </div>
+            <form id="feeForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" placeholder="Enter student name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dueDate">Due Date</label>
+                        <input type="date" id="dueDate" required>
+                    </div>
+                </div>
+                <div class="fee-types">
+                    <h3>Select Fee Types and Amounts</h3>
+                    <div class="fee-type">
+                        <input type="checkbox" id="monthlyFee" class="fee-checkbox">
+                        <label for="monthlyFee">Monthly Fee</label>
+                        <input type="number" id="monthlyAmount" placeholder="Amount (Rs)" min="0" step="0.01" disabled>
+                    </div>
+                    <div class="fee-type">
+                        <input type="checkbox" id="transportationFee" class="fee-checkbox">
+                        <label for="transportationFee">Transportation Fee</label>
+                        <input type="number" id="transportationAmount" placeholder="Amount (Rs)" min="0" step="0.01" disabled>
+                    </div>
+                    <div class="fee-type">
+                        <input type="checkbox" id="sportsFee" class="fee-checkbox">
+                        <label for="sportsFee">Sports Fee</label>
+                        <input type="number" id="sportsAmount" placeholder="Amount (Rs)" min="0" step="0.01" disabled>
+                    </div>
+                    <div class="fee-type">
+                        <input type="checkbox" id="otherFee" class="fee-checkbox">
+                        <label for="otherFee">Other Fee</label>
+                        <input type="number" id="otherAmount" placeholder="Amount (Rs)" min="0" step="0.01" disabled>
+                    </div>
+                </div>
+                <div class="total-section">
+                    <strong>Total Fees: Rs<span id="totalAmount">0.00</span></strong>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-plus"></i> Add Selected Fees
+                </button>
+            </form>
+        </div>
+
+        <!-- FEES LIST -->
+        <div class="list-card">
+            <div class="card-header">
+                <i class="fas fa-list"></i>
+                <h2>Fees List</h2>
+                <span id="feeCount" class="count">0 Students</span>
+            </div>
+            <div id="feesList" class="fees-grid"></div>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+// Load fees when page opens
+document.addEventListener('DOMContentLoaded', function(){
+    loadFees();
+    setupFeeCheckboxes();
+});
+
+// Setup checkbox functionality
+function setupFeeCheckboxes(){
+    const checkboxes = document.querySelectorAll('.fee-checkbox');
+    checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function(){
+            const amountInput = this.parentElement.querySelector('input[type="number"]');
+            amountInput.disabled = !this.checked;
+            if (!this.checked) {
+                amountInput.value = '';
+            }
+            calculateTotal();
+        });
+    });
+
+    const amountInputs = document.querySelectorAll('.fee-type input[type="number"]');
+    amountInputs.forEach(input => {
+        input.addEventListener('input', calculateTotal);
+    });
+}
+
+// Calculate total amount
+function calculateTotal(){
+    let total = 0;
+    const amountInputs = document.querySelectorAll('.fee-type input[type="number"]:not([disabled])');
+    amountInputs.forEach(input => {
+        const value = parseFloat(input.value) || 0;
+        total += value;
+    });
+    document.getElementById('totalAmount').textContent = total.toFixed(2);
+}
+
+// Add fee
+document.getElementById('feeForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const studentName = document.getElementById('studentName').value;
+    const dueDate = document.getElementById('dueDate').value;
+
+    const feeTypes = [
+        { id: 'monthlyFee', name: 'Monthly Fee', amountId: 'monthlyAmount' },
+        { id: 'transportationFee', name: 'Transportation Fee', amountId: 'transportationAmount' },
+        { id: 'sportsFee', name: 'Sports Fee', amountId: 'sportsAmount' },
+        { id: 'otherFee', name: 'Other Fee', amountId: 'otherAmount' }
+    ];
+
+    let list = JSON.parse(localStorage.getItem('fees')) || [];
+
+    feeTypes.forEach(type => {
+        const checkbox = document.getElementById(type.id);
+        if (checkbox.checked) {
+            const amount = parseFloat(document.getElementById(type.amountId).value) || 0;
+            if (amount > 0) {
+                const fee = {
+                    id: Date.now() + Math.random(), // Unique ID
+                    studentName: studentName,
+                    feeType: type.name,
+                    amount: amount,
+                    dueDate: dueDate,
+                    status: 'Pending'
+                };
+                list.push(fee);
+            }
+        }
+    });
+
+    localStorage.setItem('fees', JSON.stringify(list));
+    loadFees(); // Reload to group and display
+    this.reset();
+    calculateTotal(); // Reset total
+});
+
+// Display saved fees grouped by student
+function loadFees(){
+    let list = JSON.parse(localStorage.getItem('fees')) || [];
+    
+    // Group fees by student name
+    const groupedFees = {};
+    list.forEach(fee => {
+        if (!groupedFees[fee.studentName]) {
+            groupedFees[fee.studentName] = [];
+        }
+        groupedFees[fee.studentName].push(fee);
+    });
+
+    const feesList = document.getElementById('feesList');
+    feesList.innerHTML = ''; // Clear existing
+
+    Object.keys(groupedFees).forEach(studentName => {
+        const studentFees = groupedFees[studentName];
+        const totalAmount = studentFees.reduce((sum, fee) => sum + fee.amount, 0);
+        const dueDate = studentFees[0].dueDate; // Assuming same due date for all fees of a student
+
+        const card = document.createElement('div');
+        card.className = 'fee-card';
+        card.setAttribute('data-student', studentName);
+
+        let feeDetails = '';
+        studentFees.forEach(fee => {
+            const statusClass = fee.status.toLowerCase();
+            feeDetails += `
+                <div class="fee-detail">
+                    <span class="type">${fee.feeType}</span>
+                    <span class="amount">Rs${fee.amount.toFixed(2)}</span>
+                    <span class="status ${statusClass}">${fee.status}</span>
+                </div>
+            `;
+        });
+
+        card.innerHTML = `
+            <div class="fee-info">
+                <h3>${studentName}</h3>
+                <p class="due-date">Due: ${new Date(dueDate).toLocaleDateString()}</p>
+                <div class="fee-details">
+                    ${feeDetails}
+                </div>
+                <div class="total-amount">
+                    <strong>Total: Rs${totalAmount.toFixed(2)}</strong>
+                </div>
+            </div>
+            <div class="fee-actions">
+                <button class="btn-edit" onclick="editStudentFees('${studentName}')">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn-delete" onclick="deleteStudentFees('${studentName}', this)">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `;
+
+        feesList.appendChild(card);
+    });
+
+    updateFeeCount(Object.keys(groupedFees).length);
+}
+
+// Update fee count (now number of students)
+function updateFeeCount(count){
+    document.getElementById('feeCount').textContent = `${count} Students`;
+}
+
+// Delete all fees for a student
+function deleteStudentFees(studentName, btn){
+    let list = JSON.parse(localStorage.getItem('fees')) || [];
+    list = list.filter(f => f.studentName !== studentName);
+    localStorage.setItem('fees', JSON.stringify(list));
+
+    btn.closest('.fee-card').remove();
+    updateFeeCount(document.querySelectorAll('.fee-card').length);
+}
+
+// Edit student fees (placeholder - can be expanded)
+function editStudentFees(studentName){
+    alert('Edit functionality for ' + studentName + ' can be implemented here.');
+}
+
+</script>
+
+</body>
+</html>

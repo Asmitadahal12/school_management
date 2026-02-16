@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="homework.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">📚 Teacher Panel</div>
+
+    <div class="nav">
+        <a href="./teachers_db.html">Dashboard</a>
+        <a href="./attendance.html">Attendance</a>
+        <a href="./marks.html">Marks</a>
+        <a href="./view_notice.html"> View Notices</a>
+        <a href="./view_exam_notice.html"> View Exam Notice</a>
+        <a href="./homework.html">Homework</a>
+        <a href="#" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- HEADER (SEPARATE) -->
+<div class="header">
+    <input class="search" type="search" placeholder="Search marks...">
+
+    <div class="profile">
+        <img src="./img/logo.jpeg" alt="profilepic">
+        <div>
+            <strong>John Doe</strong><br>
+            <small>Math & Science Teacher</small>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT (SEPARATE) -->
+<div class="main">
+
+    <div class="grid">
+
+        <!-- FORM -->
+        <div class="card">
+            <h2>Enter Marks</h2>
+            <form id="marksForm">
+                <div class="form-grid">
+                    <input type="text" id="studentName" placeholder="Student Name" required>
+                    <input type="text" id="subject" placeholder="Subject" required>
+                    <input type="number" id="marks" placeholder="Marks (out of 100)" min="0" max="100" required>
+                    <select id="examType" required>
+                        <option value="">Select Exam Type</option>
+                        <option value="First Term">First Term</option>
+                        <option value="Second Term">Second Term</option>
+                        <option value="Third Term">Third Term</option>
+                        <option value="Final Term">Final Term</option>
+                        <option value="Unit Test">Unit Test</option>
+                    </select>
+                    <select id="class" required>
+                        <option value="">Select Class</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                    </select>
+                    <input type="date" id="examDate" required>
+                    <button type="submit">Add Marks</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- LIST -->
+        <div class="card">
+            <h2>Marks List</h2>
+            <div id="marksList"></div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+// Load marks
+document.addEventListener('DOMContentLoaded', loadMarks);
+
+document.getElementById('marksForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    // Retrieve form values
+    const studentName = document.getElementById('studentName').value;
+    const subject = document.getElementById('subject').value;
+    const marks = document.getElementById('marks').value;
+    const examType = document.getElementById('examType').value;
+    const classValue = document.getElementById('class').value;
+    const examDate = document.getElementById('examDate').value;
+
+    const mark = {
+        id: Date.now(),
+        studentName: studentName,
+        subject: subject,
+        marks: marks,
+        examType: examType,
+        class: classValue,
+        examDate: examDate
+    };
+
+    let list = JSON.parse(localStorage.getItem('marks')) || [];
+    list.push(mark);
+    localStorage.setItem('marks', JSON.stringify(list));
+
+    addMark(mark);
+    this.reset();
+});
+
+function loadMarks(){
+    let list = JSON.parse(localStorage.getItem('marks')) || [];
+    list.forEach(addMark);
+}
+
+function addMark(mark){
+    const div = document.createElement('div');
+    div.className = 'homework-item';  // Reusing CSS class for consistency
+    div.innerHTML = `
+        <div class="title">Student Name: ${mark.studentName} - ${mark.subject}</div>
+        <div class="meta">Marks: ${mark.marks}/100 | Class: ${mark.class} | Type: ${mark.examType}</div>
+        <div class="meta">Exam Date: ${mark.examDate}</div>
+        <button class="delete" onclick="deleteMark(${mark.id},this)">Delete</button>
+    `;
+
+    document.getElementById('marksList').appendChild(div);
+}
+
+function deleteMark(id, btn){
+    let list = JSON.parse(localStorage.getItem('marks')) || [];
+    list = list.filter(m => m.id !== id);
+    localStorage.setItem('marks', JSON.stringify(list));
+
+    btn.parentElement.remove();
+}
+
+</script>
+
+</body>
+</html>

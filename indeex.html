@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Management System</title>
+    <link rel="stylesheet" href="stylee.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to the School Management System</h1>
+        <p>Manage school activities efficiently for teachers, parents, admins, and students.</p>
+    </header>
+    
+    <div class="container">
+        <h2>Select Your Role</h2>
+        <div class="role-boxes">
+            <div class="box" id="teacher-box" data-role="Teachers">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>Teachers</h3>
+                <p>Manage classes, grades, and assignments.</p>
+            </div>
+            <div class="box" id="parent-box" data-role="Parents">
+                <i class="fas fa-users"></i>
+                <h3>Parents</h3>
+                <p>View student progress and communicate with teachers.</p>
+            </div>
+            <div class="box" id="admin-box" data-role="Admins">
+                <i class="fas fa-cog"></i>
+                <h3>Admins</h3>
+                <p>Oversee system settings, user management, and reports.</p>
+            </div>
+            <div class="box" id="student-box" data-role="Students">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Students</h3>
+                <p>Access schedules, grades, and resources.</p>
+            </div>
+        </div>
+        
+    <footer>
+        <p>&copy; 2023 School Management System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    // Get elements
+    const teacherBox = document.getElementById('teacher-box');
+    const parentBox = document.getElementById('parent-box');
+    const adminBox = document.getElementById('admin-box');
+    const studentBox = document.getElementById('student-box');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDescription = document.getElementById('modal-description');
+    const modalButton = document.getElementById('modal-button');
+    const closeBtn = document.querySelector('.close');
+
+    // Function to open modal
+    function openModal(role) {
+        modalTitle.textContent = `Login as ${role}`;
+        modalDescription.textContent = `Redirecting to ${role} login page...`;
+        modal.style.display = 'block';
+        modalButton.onclick = function() {
+            alert(`Redirecting to ${role} Login...`);
+            // window.location.href = `${role.toLowerCase()}-login.html`; // Uncomment and replace with actual URL
+            modal.style.display = 'none';
+        };
+    }
+
+    // Add event listeners to boxes
+    teacherBox.addEventListener('click', () => openModal('Teachers'));
+    parentBox.addEventListener('click', () => openModal('Parents'));
+    adminBox.addEventListener('click', () => openModal('Admins'));
+    studentBox.addEventListener('click', () => openModal('Students'));
+
+    // Close modal
+    closeBtn.addEventListener('click', () => modal.style.display = 'none');
+    window.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+
+    // Entrance animation for boxes
+    const boxes = document.querySelectorAll('.box');
+    boxes.forEach((box, index) => {
+        setTimeout(() => {
+            box.style.opacity = '1';
+            box.style.transform = 'translateY(0)';
+        }, index * 300);
+    });
+});
+    </script>
+</body>
+</html>

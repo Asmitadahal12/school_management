@@ -1,0 +1,282 @@
+/* GLOBAL STYLES */
+body {
+    margin: 0;
+    background-color: SeaShell;
+    font-family: Arial, sans-serif;
+}
+
+/* FLEX UTILITY */
+.flex {
+    display: flex;
+}
+
+/* SIDEBAR */
+.sidebox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100vh;
+    background-color: teal;
+    border-radius: 8px;
+    box-shadow: 2px 0 12px rgba(0,0,0,0.08);
+}
+
+/* SIDEBAR LINKS */
+.sidebar {
+    height: 90vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #ffffffcc;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+    background: rgba(0, 0, 0, 0.15);
+    color: white;
+    transform: translateX(6px);
+}
+
+/* LOGOUT AT BOTTOM */
+.sidebar .Logout {
+    margin-top: auto;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 200px; /* Account for fixed sidebar width */
+    width: calc(100% - 200px);
+}
+
+/* HEADER */
+.header {
+    background-color: #e2cece;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+
+.search input {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    width: 200px;
+    height: 35px;
+}
+
+.pro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pimg img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.pname h5 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.pname span {
+    font-size: 12px;
+    color: #666;
+}
+
+/* Title */
+.title {
+    margin: 20px 0;
+    padding-left: 20px; /* Added gap between title and sidebar */
+    font-weight: 600;
+    color: #333;
+}
+
+.courses {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-left: 20px; /* Gap between sidebar and courses */
+}
+
+.course {
+    width: 220px;
+    padding: 20px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.course:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.course h3 {
+    font-size:23px;
+    margin-bottom: 8px;
+    color: #020202;
+}
+
+.course p {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #3c3737;
+    font-weight: 500;
+}
+
+.course span {
+    font-size: 15px;
+    color: #ffffff;
+}
+
+.course.ux {
+    background: rgba(85, 41, 102, 0.53);
+    color: #000;
+}
+
+.course.illus {
+    background: rgba(57, 41, 99, 0.664);
+    color: #fff;
+}
+
+/* ===================== */
+/* RESPONSIVE DESIGN */
+/* ===================== */
+
+/* Tablets (below 1024px) */
+@media (max-width: 1024px) {
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .title {
+        margin-left: 60px;
+        text-align: left;
+        padding-left: 0; /* Remove padding on tablet for alignment */
+    }
+
+    .courses {
+        padding-left: 100px; /* Adjusted for tablet view */
+        justify-content: flex-start;
+    }
+
+    .course {
+        width: 45%;
+    }
+
+    .sidebox {
+        width: 100%;
+        position: relative;
+        height: auto;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px;
+    }
+
+    .sidebar a {
+        margin-bottom: 5px;
+    }
+}
+
+/* Mobile (below 768px) */
+@media (max-width: 768px) {
+    .flex {
+        flex-direction: column;
+    }
+
+    /* Sidebar full width on top */
+    .sidebox {
+        width: 100%;
+        position: relative;
+    }
+
+    .sidebar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .sidebar a {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    /* Header adjustment */
+    .header {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .title {
+        margin-left: 20px;
+        text-align: center;
+        padding-left: 0; /* No padding on mobile for centering */
+    }
+
+    .courses {
+        margin-left: 0;
+        justify-content: center;
+        gap: 15px;
+        padding-left: 0; /* No padding on mobile for centering */
+    }
+
+    .course {
+        width: 90%;
+    }
+}
+
+/* Small Mobile (below 480px) */
+@media (max-width: 480px) {
+    .course {
+        padding: 15px;
+    }
+
+    .course h3 {
+        font-size: 14px;
+    }
+
+    .course p {
+        font-size: 12px;
+    }
+
+    .course span {
+        font-size: 11px;
+    }
+
+    .search input {
+        width: 150px;
+    }
+
+    .pname h5 {
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard - ID Cards</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome (icons) -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- External CSS -->
+<link rel="stylesheet" href="./id_card.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">🏫 Admin Panel</div>
+
+    <div class="nav">
+        <a href="./admin.html" data-section="home"><i class="fas fa-home"></i> Home</a>
+        <a href="./classes.html" data-section="classes"><i class="fas fa-school"></i> Classes</a>
+        <a href="./subjects.html" data-section="subjects"><i class="fas fa-book"></i> Subjects</a>
+        <a href="./teachers.html" data-section="teachers"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="./assign-teachers.html" data-section="assign-teachers"><i class="fas fa-user-plus"></i> Assign Teachers</a>
+        <a href="./students.html" data-section="students"><i class="fas fa-users"></i> Students</a>
+        <a href="./id_card.html" data-section="id-cards"><i class="fas fa-id-card"></i> ID Cards</a>
+        <a href="./parents.html" data-section="parents"><i class="fas fa-user-friends"></i> Parents</a>
+        <a href="./staff.html" data-section="staff"><i class="fas fa-user-tie"></i> Staff</a>
+        <a href="./fees.html" data-section="fees"><i class="fas fa-dollar-sign"></i> Fees</a>
+        <a href="./salary.html" data-section="salary"><i class="fas fa-money-bill-wave"></i> Salary</a>
+        <a href="./exam_routine.html" data-section="exam-routine"><i class="fas fa-calendar-alt"></i> Exam Routine</a>
+        <a href="./notes.html" data-section="notes"><i class="fas fa-sticky-note"></i> Notes</a>
+        <a href="./results.html" data-section="results"><i class="fas fa-chart-line"></i> Results</a>
+        <a href="./report_cards.html" data-section="report-cards"><i class="fas fa-file-alt"></i> Report Cards</a>
+        <a href="./student_attendance.html" data-section="student-attendance"><i class="fas fa-clipboard-check"></i> Student Attendance</a>
+        <a href="./teacher_attendance.html" data-section="teacher-attendance"><i class="fas fa-clipboard-check"></i> Teacher Attendance</a>
+        <a href="./staff_attendance.html" data-section="staff-attendance"><i class="fas fa-clipboard-check"></i> Staff Attendance</a>
+        <a href="./notices.html" data-section="notices"><i class="fas fa-bullhorn"></i> Notices</a>
+        <a href="./complain.html" data-section="complain"><i class="fas fa-exclamation-triangle"></i> Complain</a>
+        <a href="./user_profile.html" data-section="user-profile"><i class="fas fa-user"></i> User Profile</a>
+        <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <input class="search" type="search" placeholder="Search ID cards...">
+
+    <div class="profile">
+        <img src="./img/admin.jpg" alt="Admin">
+        <div>
+            <strong>Admin</strong><br>
+            <small>School Administrator</small>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <div class="grid">
+
+        <!-- GENERATE ID CARD -->
+        <div class="card">
+            <h2>Generate ID Card</h2>
+
+            <form id="idCardForm">
+                <div class="form-grid">
+                    <select id="studentSelect" required>
+                        <option value="">Select Student</option>
+                    </select>
+
+                    <input 
+                        type="text" 
+                        id="idNumber" 
+                        placeholder="ID Number"
+                        required
+                    >
+
+                    <input 
+                        type="date" 
+                        id="issueDate" 
+                        placeholder="Issue Date"
+                        required
+                    >
+
+                    <input 
+                        type="date" 
+                        id="expiryDate" 
+                        placeholder="Expiry Date"
+                        required
+                    >
+
+                    <button type="submit">
+                        <i class="fas fa-plus"></i> Generate ID Card
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ID CARDS LIST -->
+        <div class="card">
+            <h2>ID Cards List</h2>
+            <div id="idCardsList" class="id-cards-grid"></div>
+        </div>
+
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// Load ID cards when page opens
+document.addEventListener('DOMContentLoaded', function(){
+    populateStudentSelect();
+    loadIdCards();
+});
+
+// Populate student select from localStorage
+function populateStudentSelect(){
+    const students = JSON.parse(localStorage.getItem('students')) || [];
+    const studentSelect = document.getElementById('studentSelect');
+    students.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = s.studentName;
+        studentSelect.appendChild(opt);
+    });
+}
+
+// Generate ID card
+document.getElementById('idCardForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const studentId = document.getElementById('studentSelect').value;
+    const students = JSON.parse(localStorage.getItem('students')) || [];
+    const student = students.find(s => s.id == studentId);
+
+    if(!student) {
+        alert('Invalid student selection');
+        return;
+    }
+
+    const idCard = {
+        id: Date.now(),
+        studentId: studentId,
+        studentName: student.studentName,
+        className: student.className,
+        idNumber: document.getElementById('idNumber').value,
+        issueDate: document.getElementById('issueDate').value,
+        expiryDate: document.getElementById('expiryDate').value
+    };
+
+    let list = JSON.parse(localStorage.getItem('idCards')) || [];
+    list.push(idCard);
+    localStorage.setItem('idCards', JSON.stringify(list));
+
+    addIdCard(idCard);
+    this.reset();
+});
+
+// Display saved ID cards
+function loadIdCards(){
+    let list = JSON.parse(localStorage.getItem('idCards')) || [];
+    list.forEach(addIdCard);
+}
+
+// Add ID card to UI
+function addIdCard(idCard){
+    const div = document.createElement('div');
+    div.className = 'id-card';
+
+    div.innerHTML = `
+        <div class="id-card-header">
+            <img src="./img/logo.jpeg" alt="School Logo" class="school-logo">
+            <h3>School ID Card</h3>
+        </div>
+        <div class="id-card-body">
+            <img src="./img/student-placeholder.jpg" alt="Student Photo" class="student-photo">
+            <div class="student-info">
+                <p><strong>Name:</strong> ${idCard.studentName}</p>
+                <p><strong>Class:</strong> ${idCard.className}</p>
+                <p><strong>ID:</strong> ${idCard.idNumber}</p>
+                <p><strong>Issued:</strong> ${idCard.issueDate}</p>
+                <p><strong>Expires:</strong> ${idCard.expiryDate}</p>
+            </div>
+        </div>
+        <div class="id-card-footer">
+            <button class="delete" onclick="deleteIdCard(${idCard.id}, this)">
+                <i class="fas fa-trash"></i> Delete
+            </button>
+        </div>
+    `;
+
+    document.getElementById('idCardsList').appendChild(div);
+}
+
+// Delete ID card
+function deleteIdCard(id, btn){
+    let list = JSON.parse(localStorage.getItem('idCards')) || [];
+    list = list.filter(c => c.id !== id);
+
+    localStorage.setItem('idCards', JSON.stringify(list));
+
+    btn.parentElement.parentElement.remove();
+}
+
+</script>
+
+</body>
+</html>

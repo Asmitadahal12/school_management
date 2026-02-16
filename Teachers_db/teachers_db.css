@@ -1,0 +1,294 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:260px;
+    border-radius: 10px;
+    height:100vh;
+    background:#111827;
+    color:white;
+    padding:30px 20px;
+    position:fixed;
+    top:0;
+    left:0;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:40px;
+}
+
+.nav a{
+    display:block;
+    padding:12px 15px;
+    margin-bottom:10px;
+    color:#c7d2fe;
+    text-decoration:none;
+    border-radius:12px;
+    transition:0.25s;
+}
+
+.nav a:hover{
+    background:#4338ca;
+    color:white;
+    transform:translateX(5px);
+}
+
+.logout{
+    position:absolute;
+    bottom:250px;
+    width:80%;
+    background-color: #64748b;
+    color:white !important;
+    text-align:center;
+}
+
+/* HEADER */
+.header{
+    margin-left:260px;  /* Added to align with sidebar */
+    border-radius:18px;
+    background:hsla(235,58%,27%,0.95);
+    padding:20px 30px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.search{
+    padding:10px 14px;
+    border-radius:10px;
+    border:none;
+    width:240px;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:white;
+    padding:6px 12px;
+    border-radius:14px;
+}
+
+.profile img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.profile strong{
+    font-size:14px;
+}
+
+.profile small{
+    color:#6b7280;
+}
+
+/* MAIN WELCOME BOX */
+.main {
+    margin-left: 250px;
+    padding: 20px;
+    margin-top: -10px;  /* Added to move the section up */
+}
+
+.box {
+    border: 2px solid teal;
+    background: linear-gradient(135deg, rgba(55, 73, 171, 0.9), rgba(105, 78, 177, 0.6));
+    width: 95%;
+    margin-top: 10px;
+    height: 250px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.date {
+    font-size: 25px;
+    color: rgba(255, 255, 255, 0.681);
+    margin-left: 30px;
+}
+
+.welcome {
+    font-size: 30px;
+    color: white;
+    margin-left: 20px;
+}
+
+.welcome > span {
+    font-size: 25px;
+    color: rgba(255, 255, 255, 0.779);
+}
+
+.img > img {
+    width: 550px;
+    height: 250px;
+    margin-left: 280px;
+    margin-top: 0;
+}
+
+/* STATS CARDS */
+.stats-section {
+    margin-left: 250px;
+    padding: 20px;
+    width: 75%;
+}
+
+.flex {
+    display: flex;  /* Added to enable flex layout for cards */
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 10px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    flex: 1;
+}
+
+.card .text i {
+    font-size: 40px;
+    color: #295083;
+    margin-bottom: 10px;
+}
+
+.card .text p {
+    font-size: 24px;
+    font-weight: bold;
+    color: #311e1e;
+}
+
+.card .text .total {
+    font-size: 14px;
+    color: #0c0c0c;
+}
+
+/* NOTICE SECTION */
+.notice-section {
+    margin-left: 250px;
+    padding: 20px;
+    width: 75%;
+}
+
+.card3 {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card3 h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.card3 p {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.see {
+    float: right;
+    font-size: 14px;
+}
+
+.see a {
+    color: #2b4464;
+    text-decoration: none;
+}
+
+.see a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .box {
+        width: 90%;
+        flex-direction: column;
+        height: auto;
+    }
+
+    .img > img {
+        width: 100%;
+        height: auto;
+        margin-left: 0;
+    }
+
+    .stats-section, .notice-section {
+        width: 90%;
+    }
+
+    .flex {
+        flex-wrap: wrap;
+    }
+
+    .card {
+        flex: 1 1 45%;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        width: 100%;
+        margin-left: 0;
+        flex-direction: column;
+        height: auto;
+    }
+
+    .sidebox {
+        width: 100%;
+        position: relative;
+        height: auto;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main, .stats-section, .notice-section {
+        margin-left: 0;
+    }
+
+    .box {
+        width: 95%;
+    }
+
+    .card {
+        flex: 1 1 100%;
+    }
+
+    .welcome {
+        font-size: 24px;
+    }
+
+    .date {
+        font-size: 20px;
+    }
+}

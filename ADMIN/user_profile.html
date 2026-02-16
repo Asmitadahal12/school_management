@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard - Manage Users</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome (icons) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- External CSS -->
+<link rel="stylesheet" href="./user_profile.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+        <i class="fas fa-school"></i>
+        <span>School Admin</span>
+    </div>
+    <div class="nav">
+        <a href="./admin.html"><i class="fas fa-home"></i> Home</a>
+        <a href="./classes.html"><i class="fas fa-school"></i> Classes</a>
+        <a href="./subjects.html"><i class="fas fa-book"></i> Subjects</a>
+        <a href="./teacher.html"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="./assign_teachers.html"><i class="fas fa-user-plus"></i> Assign Teachers</a>
+        <a href="./students.html"><i class="fas fa-users"></i> Students</a>
+        <a href="./id_card.html"><i class="fas fa-id-card"></i> ID Cards</a>
+        <a href="./parents.html"><i class="fas fa-user-friends"></i> Parents</a>
+        <a href="./staff.html"><i class="fas fa-user-tie"></i> Staff</a>
+        <a href="./fees.html"><i class="fas fa-dollar-sign"></i> Fees</a>
+        <a href="./salary.html"><i class="fas fa-money-bill-wave"></i> Salary</a>
+        <a href="./exam_routine.html"><i class="fas fa-calendar-alt"></i> Exam Routine</a>
+        <a href="./notes.html"><i class="fas fa-sticky-note"></i> Notes</a>
+        <a href="./result.html"><i class="fas fa-chart-line"></i> Results</a>
+        <a href="./report_card.html"><i class="fas fa-file-alt"></i> Report Cards</a>
+        <a href="./students_attendance.html"><i class="fas fa-clipboard-check"></i> Student Attendance</a>
+        <a href="./teachers_attendance.html"><i class="fas fa-clipboard-check"></i> Teacher Attendance</a>
+        <a href="./staff_attendance.html"><i class="fas fa-clipboard-check"></i> Staff Attendance</a>
+        <a href="./notices.html"><i class="fas fa-bullhorn"></i> Notices</a>
+        <a href="./complain.html"><i class="fas fa-exclamation-triangle"></i> Complain</a>
+        <a href="./user_profile.html"><i class="fas fa-user"></i> User Profile</a>
+        <a href="./user_profile.html" class="active"><i class="fas fa-users-cog"></i> Manage Users</a>
+        <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-left">
+        <h1>Manage Users</h1>
+        <p>Update usernames and passwords for teachers and students</p>
+    </div>
+    <div class="header-right">
+        <input class="search" type="search" placeholder="Search users...">
+        <div class="profile">
+            <img src="./img/admin.jpg" alt="Admin">
+            <div>
+                <strong>Admin</strong>
+                <small>Administrator</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="page-layout">
+    <div class="content-wrapper">
+        <!-- User Type Selection -->
+        <div class="user-type-selection">
+            <h2>Select User Type</h2>
+            <div class="radio-group">
+                <label class="radio-label">
+                    <input type="radio" name="userType" value="teacher" id="teacherRadio">
+                    <span>Teacher</span>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="userType" value="student" id="studentRadio">
+                    <span>Student</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Teacher Management -->
+        <div id="teacherSection" class="user-section" style="display: none;">
+            <h2>Manage Teachers</h2>
+            <div class="table-container">
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Classes & Subjects</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacherTable">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="teacherEditForm" class="edit-form" style="display: none;">
+                <h3>Edit Teacher</h3>
+                <form id="teacherForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherUsername">Username</label>
+                            <input type="text" id="teacherUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherAssignments">Classes & Subjects</label>
+                            <textarea id="teacherAssignments" rows="3" placeholder="e.g., 10A:Math, 11B:Physics"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherPassword">New Password</label>
+                            <input type="password" id="teacherPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherConfirmPassword">Confirm Password</label>
+                            <input type="password" id="teacherConfirmPassword" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Update Teacher</button>
+                        <button type="button" class="btn-secondary" onclick="cancelEdit('teacher')">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Student Management -->
+        <div id="studentSection" class="user-section" style="display: none;">
+            <h2>Manage Students</h2>
+            <div class="filters">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentClass">Class</label>
+                        <select id="studentClass" required>
+                            <option value="">Select Class</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <!-- Add up to 12 -->
+                            <option value="12">12</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentSectionSelect">Section</label>
+                        <select id="studentSectionSelect" required>
+                            <option value="">Select Section</option>
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="fetchStudentsBtn" class="btn-primary">Fetch Students</button>
+            </div>
+            <div id="studentList" class="table-container" style="display: none;">
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Class</th>
+                            <th>Section</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTable">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="studentEditForm" class="edit-form" style="display: none;">
+                <h3>Edit Student</h3>
+                <form id="studentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentUsername">Username</label>
+                            <input type="text" id="studentUsername" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentPassword">New Password</label>
+                            <input type="password" id="studentPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentConfirmPassword">Confirm Password</label>
+                            <input type="password" id="studentConfirmPassword" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Update Student</button>
+                        <button type="button" class="btn-secondary" onclick="cancelEdit('student')">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Simulated data (replace with actual fetches)
+const teachers = [
+    { id: 1, name: 'John Doe', assignments: '10A:Math, 11B:Physics' },
+    { id: 2, name: 'Jane Smith', assignments: '9A:English' }
+];
+const students = {
+    '1A': [{ id: 1, name: 'Alice Johnson', class: '1', section: 'A' }],
+    '2B': [{ id: 2, name: 'Bob Lee', class: '2', section: 'B' }],
+    // Add more as needed
+};
+
+// Toggle sections
+document.querySelectorAll('input[name="userType"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        document.getElementById('teacherSection').style.display = this.value === 'teacher' ? 'block' : 'none';
+        document.getElementById('studentSection').style.display = this.value === 'student' ? 'block' : 'none';
+        // Reset forms
+        document.getElementById('teacherEditForm').style.display = 'none';
+        document.getElementById('studentList').style.display = 'none';
+        document.getElementById('studentEditForm').style.display = 'none';
+    });
+});
+
+// Populate teacher table
+const teacherTable = document.getElementById('teacherTable');
+teachers.forEach(teacher => {
+    const row = teacherTable.insertRow();
+    row.innerHTML = `
+        <td>${teacher.name}</td>
+        <td>${teacher.assignments}</td>
+        <td><button class="btn-outline select-teacher" data-id="${teacher.id}">Select</button></td>
+    `;
+});
+
+// Select teacher
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('select-teacher')) {
+        const id = e.target.dataset.id;
+        const teacher = teachers.find(t => t.id == id);
+        document.getElementById('teacherUsername').value = teacher.name;
+        document.getElementById('teacherAssignments').value = teacher.assignments;
+        document.getElementById('teacherEditForm').style.display = 'block';
+    }
+});
+
+// Fetch students
+document.getElementById('fetchStudentsBtn').addEventListener('click', function() {
+    const classVal = document.getElementById('studentClass').value;
+    const sectionVal = document.getElementById('studentSectionSelect').value;
+    const key = classVal + sectionVal;
+    const studentList = students[key] || [];
+    const studentTable = document.getElementById('studentTable');
+    studentTable.innerHTML = '';
+    studentList.forEach(student => {
+        const row = studentTable.insertRow();
+        row.innerHTML = `
+            <td>${student.name}</td>
+            <td>${student.class}</td>
+            <td>${student.section}</td>
+            <td><button class="btn-outline select-student" data-id="${student.id}">Select</button></td>
+        `;
+    });
+    document.getElementById('studentList').style.display = 'block';
+});
+
+// Select student
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('select-student')) {
+        const id = e.target.dataset.id;
+        const classVal = document.getElementById('studentClass').value;
+        const sectionVal = document.getElementById('studentSectionSelect').value;
+        const key = classVal + sectionVal;
+        const student = students[key].find(s => s.id == id);
+        document.getElementById('studentUsername').value = student.name;
+        document.getElementById('studentEditForm').style.display = 'block';
+    }
+});
+
+// Cancel edit
+function cancelEdit(type) {
+    document.getElementById(type + 'EditForm').style.display = 'none';
+}
+
+// Form validation
+document.getElementById('teacherForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const pwd = document.getElementById('teacherPassword').value;
+    const confirmPwd = document.getElementById('teacherConfirmPassword').value;
+    if (pwd !== confirmPwd) {
+        alert('Passwords do not match!');
+    } else {
+        alert('Teacher updated!');
+        this.reset();
+        document.getElementById('teacherEditForm').style.display = 'none';
+    }
+});
+
+document.getElementById('studentForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const pwd = document.getElementById('studentPassword').value;
+    const confirmPwd = document.getElementById('studentConfirmPassword').value;
+    if (pwd !== confirmPwd) {
+        alert('Passwords do not match!');
+    } else {
+        alert('Student updated!');
+        this.reset();
+        document.getElementById('studentEditForm').style.display = 'none';
+    }
+});
+</script>
+</body>
+</html>

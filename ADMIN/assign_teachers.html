@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard - Assign Teachers</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome (icons) -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- External CSS -->
+<link rel="stylesheet" href="./assign_teachers.css">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">🏫 Admin Panel</div>
+
+    <div class="nav">
+        <a href="./admin.html" data-section="home"><i class="fas fa-home"></i> Home</a>
+        <a href="./classes.html" data-section="classes"><i class="fas fa-school"></i> Classes</a>
+        <a href="./subjects.html" data-section="subjects"><i class="fas fa-book"></i> Subjects</a>
+        <a href="./teachers.html" data-section="teachers"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="./assign_teachers.html" data-section="assign-teachers"><i class="fas fa-user-plus"></i> Assign Teachers</a>
+        <a href="./students.html" data-section="students"><i class="fas fa-users"></i> Students</a>
+        <a href="./id_card.html" data-section="id-cards"><i class="fas fa-id-card"></i> ID Cards</a>
+        <a href="./parents.html" data-section="parents"><i class="fas fa-user-friends"></i> Parents</a>
+        <a href="./staff.html" data-section="staff"><i class="fas fa-user-tie"></i> Staff</a>
+        <a href="./fees.html" data-section="fees"><i class="fas fa-dollar-sign"></i> Fees</a>
+        <a href="./salary.html" data-section="salary"><i class="fas fa-money-bill-wave"></i> Salary</a>
+        <a href="./exam_routine.html" data-section="exam-routine"><i class="fas fa-calendar-alt"></i> Exam Routine</a>
+        <a href="./notes.html" data-section="notes"><i class="fas fa-sticky-note"></i> Notes</a>
+        <a href="./results.html" data-section="results"><i class="fas fa-chart-line"></i> Results</a>
+        <a href="./report_cards.html" data-section="report-cards"><i class="fas fa-file-alt"></i> Report Cards</a>
+        <a href="./student_attendance.html" data-section="student-attendance"><i class="fas fa-clipboard-check"></i> Student Attendance</a>
+        <a href="./teacher_attendance.html" data-section="teacher-attendance"><i class="fas fa-clipboard-check"></i> Teacher Attendance</a>
+        <a href="./staff_attendance.html" data-section="staff-attendance"><i class="fas fa-clipboard-check"></i> Staff Attendance</a>
+        <a href="./notices.html" data-section="notices"><i class="fas fa-bullhorn"></i> Notices</a>
+        <a href="./complain.html" data-section="complain"><i class="fas fa-exclamation-triangle"></i> Complain</a>
+        <a href="./user_profile.html" data-section="user-profile"><i class="fas fa-user"></i> User Profile</a>
+        <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <input class="search" type="search" placeholder="Search assignments...">
+
+    <div class="profile">
+        <img src="./img/admin.jpg" alt="Admin">
+        <div>
+            <strong>Admin</strong><br>
+            <small>School Administrator</small>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <div class="grid">
+
+        <!-- ASSIGN TEACHER -->
+        <div class="card">
+            <h2>Assign Teacher</h2>
+
+            <form id="assignForm">
+                <div class="form-grid">
+                    <select id="teacherSelect" required>
+                        <option value="">Select Teacher</option>
+                    </select>
+
+                    <select id="classSelect" required>
+                        <option value="">Select Class</option>
+                    </select>
+
+                    <select id="subjectSelect" required>
+                        <option value="">Select Subject</option>
+                    </select>
+
+                    <button type="submit">
+                        <i class="fas fa-plus"></i> Assign
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ASSIGNMENT LIST -->
+        <div class="card">
+            <h2>Assignments List</h2>
+            <div id="assignmentsList"></div>
+        </div>
+
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// Load assignments when page opens
+document.addEventListener('DOMContentLoaded', function(){
+    populateSelects();
+    loadAssignments();
+});
+
+// Populate selects from localStorage
+function populateSelects(){
+    // Teachers
+    const teachers = JSON.parse(localStorage.getItem('teachers')) || [];
+    const teacherSelect = document.getElementById('teacherSelect');
+    teachers.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = t.teacherName;
+        teacherSelect.appendChild(opt);
+    });
+
+    // Classes
+    const classes = JSON.parse(localStorage.getItem('classes')) || [];
+    const classSelect = document.getElementById('classSelect');
+    classes.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = c.name;
+        classSelect.appendChild(opt);
+    });
+
+    // Subjects
+    const subjects = JSON.parse(localStorage.getItem('subjects')) || [];
+    const subjectSelect = document.getElementById('subjectSelect');
+    subjects.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = s.subjectName;
+        subjectSelect.appendChild(opt);
+    });
+}
+
+// Assign teacher
+document.getElementById('assignForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const teacherId = document.getElementById('teacherSelect').value;
+    const classId = document.getElementById('classSelect').value;
+    const subjectId = document.getElementById('subjectSelect').value;
+
+    // Get names for display
+    const teachers = JSON.parse(localStorage.getItem('teachers')) || [];
+    const classes = JSON.parse(localStorage.getItem('classes')) || [];
+    const subjects = JSON.parse(localStorage.getItem('subjects')) || [];
+
+    const teacher = teachers.find(t => t.id == teacherId);
+    const cls = classes.find(c => c.id == classId);
+    const subj = subjects.find(s => s.id == subjectId);
+
+    if(!teacher || !cls || !subj) {
+        alert('Invalid selection');
+        return;
+    }
+
+    const assignment = {
+        id: Date.now(),
+        teacherId: teacherId,
+        teacherName: teacher.teacherName,
+        classId: classId,
+        className: cls.name,
+        subjectId: subjectId,
+        subjectName: subj.subjectName
+    };
+
+    let list = JSON.parse(localStorage.getItem('assignments')) || [];
+    list.push(assignment);
+    localStorage.setItem('assignments', JSON.stringify(list));
+
+    addAssignment(assignment);
+    this.reset();
+});
+
+// Display saved assignments
+function loadAssignments(){
+    let list = JSON.parse(localStorage.getItem('assignments')) || [];
+    list.forEach(addAssignment);
+}
+
+// Add assignment to UI
+function addAssignment(assignment){
+    const div = document.createElement('div');
+    div.className = 'assignment-item';
+
+    div.innerHTML = `
+        <div class="title">${assignment.teacherName}</div>
+        <div class="meta">
+            Class: ${assignment.className} | Subject: ${assignment.subjectName}
+        </div>
+        <button class="delete" onclick="deleteAssignment(${assignment.id}, this)">
+            <i class="fas fa-trash"></i> Delete
+        </button>
+    `;
+
+    document.getElementById('assignmentsList').appendChild(div);
+}
+
+// Delete assignment
+function deleteAssignment(id, btn){
+    let list = JSON.parse(localStorage.getItem('assignments')) || [];
+    list = list.filter(a => a.id !== id);
+
+    localStorage.setItem('assignments', JSON.stringify(list));
+
+    btn.parentElement.remove();
+}
+
+</script>
+
+</body>
+</html>

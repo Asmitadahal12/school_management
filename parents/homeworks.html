@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Homework Dashboard</title>
+<link rel="stylesheet" href="homework.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="flex">
+
+    <!-- SIDEBAR -->
+    <div class="sidebox">
+        <div class="sidebar">
+            <a href="./parentsdb.html">Dashboard</a>
+            <a href="./child_subjects.html">Child's Subjects</a>
+            <a href="./teachers.html">Teacher</a>
+            <a href="./homeworks.html" class="active">Child's Homework</a>
+            <a href="./attendance.html">Child's Attendance</a>
+            <a href="./result_section.html">Child's Result</a>
+            <a href="./notice.html">Notice</a>
+            <a href="./child_fee.html">Child's Fee</a>
+            <a href="./complain.html">Complain</a>
+            <a href="#" class="logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="search">
+                <input type="search" placeholder="Search Homework" id="search">
+            </div>
+            <div class="pro">
+                <div class="pimg">
+                    <img src="./img/logo.png" alt="profilepic">
+                </div>
+                <div class="pname">
+                    <h5>Bhesha Raj Pokharel <br> <span>Parent of Ankita (4th sem)</span></h5>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="title">Child's Homework</h2>
+
+        <!-- FILTER BUTTONS -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterHomework('all', event)">All</button>
+            <button class="filter-btn" onclick="filterHomework('pending', event)">Pending</button>
+            <button class="filter-btn" onclick="filterHomework('completed', event)">Completed</button>
+            <button class="filter-btn" onclick="filterHomework('overdue', event)">Overdue</button>
+        </div>
+
+        <!-- HOMEWORK CARDS -->
+        <div class="hw-list">
+            <div class="hw-card pending">
+                <div>
+                    <h3>Math Homework</h3>
+                    <p>Algebra — Due Tomorrow</p>
+                </div>
+                <span class="status pending">Pending</span>
+                <button class="action-btn" onclick="markCompleted(this)">Submit</button>
+            </div>
+
+            <div class="hw-card completed">
+                <div>
+                    <h3>Science Project</h3>
+                    <p>Volcano Model — Submitted</p>
+                </div>
+                <span class="status completed">Completed</span>
+                <button class="action-btn" onclick="alert('View submission')">View</button>
+            </div>
+
+            <div class="hw-card overdue">
+                <div>
+                    <h3>History Essay</h3>
+                    <p>World War II — Late</p>
+                </div>
+                <span class="status overdue">Overdue</span>
+                <button class="action-btn" onclick="alert('Contact teacher')">Contact Teacher</button>
+            </div>
+        </div>
+
+        <!-- CHART -->
+        <h2 class="title">Weekly Progress</h2>
+        <canvas id="completionChart"></canvas>
+
+    </div> <!-- main-content -->
+
+</div> <!-- flex -->
+
+<script>
+// Filter Homework
+function filterHomework(status, event) {
+    const cards = document.querySelectorAll('.hw-card');
+    const buttons = document.querySelectorAll('.filter-btn');
+
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    cards.forEach(card => {
+        if (status === 'all') card.style.display = 'flex';
+        else if (card.classList.contains(status)) card.style.display = 'flex';
+        else card.style.display = 'none';
+    });
+}
+
+// Mark Homework Completed
+function markCompleted(btn) {
+    const card = btn.parentElement;
+    card.classList.remove('pending');
+    card.classList.add('completed');
+    card.querySelector('.status').textContent = 'Completed';
+    card.querySelector('.status').className = 'status completed';
+    btn.textContent = 'View';
+}
+
+// Chart
+const ctx = document.getElementById('completionChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Sun','Mon','Tue','Wed','Thu','Fri'],
+        datasets:[{
+            label:'Completion (%)',
+            data:[50, 80, 70, 90, 60, 100],
+            backgroundColor:'#9b59b6'
+        }]
+    },
+    options:{
+        responsive:true,
+        scales:{
+            y:{beginAtZero:true}
+        }
+    }
+});
+</script>
+
+</body>
+</html>

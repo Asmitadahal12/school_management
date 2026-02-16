@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="./admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">🏫 Admin Panel</div>
+    <div class="nav">
+        <a href="./admin.html" data-section="home"><i class="fas fa-home"></i> Home</a>
+        <a href="./classes.html" data-section="classes"><i class="fas fa-school"></i> Classes</a>
+        <a href="./subjects.html" data-section="subjects"><i class="fas fa-book"></i> Subjects</a>
+        <a href="./teacher.html" data-section="teachers"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="./assign_teachers.html" data-section="assign-teachers"><i class="fas fa-user-plus"></i> Assign Teachers</a>
+        <a href="./students.html" data-section="students"><i class="fas fa-users"></i> Students</a>
+        <a href="./id_card.html" data-section="id-cards"><i class="fas fa-id-card"></i> ID Cards</a>
+        <a href="./parents.html" data-section="parents"><i class="fas fa-user-friends"></i> Parents</a>
+        <a href="./staff.html" data-section="staff"><i class="fas fa-user-tie"></i> Staff</a>
+        <a href="./fees.html" data-section="fees"><i class="fas fa-dollar-sign"></i> Fees</a>
+        <a href="./salary.html" data-section="salary"><i class="fas fa-money-bill-wave"></i> Salary</a>
+        <a href="./exam_routine.html" data-section="exam-routine"><i class="fas fa-calendar-alt"></i> Exam Routine</a>
+        <a href="./notes.html" data-section="notes"><i class="fas fa-sticky-note"></i> Notes</a>
+        <a href="./results.html" data-section="results"><i class="fas fa-chart-line"></i> Results</a>
+        <a href="./report_cards.html" data-section="report-cards"><i class="fas fa-file-alt"></i> Report Cards</a>
+        <a href="./student_attendance.html" data-section="student-attendance"><i class="fas fa-clipboard-check"></i> Student Attendance</a>
+        <a href="./teacher_attendance.html" data-section="teacher-attendance"><i class="fas fa-clipboard-check"></i> Teacher Attendance</a>
+        <a href="./staff_attendance.html" data-section="staff-attendance"><i class="fas fa-clipboard-check"></i> Staff Attendance</a>
+        <a href="./notices.html" data-section="notices"><i class="fas fa-bullhorn"></i> Notices</a>
+        <a href="./complain.html" data-section="complain"><i class="fas fa-exclamation-triangle"></i> Complain</a>
+        <a href="./user_profile.html" data-section="user-profile"><i class="fas fa-user"></i> User Profile</a>
+        <a href="#" class="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+ 
+<!-- HEADER -->
+<div class="header">
+    <input class="search" type="search" placeholder="Search...">
+    <div class="profile">
+        <img src="./img/admin.jpg" alt="profilepic">
+        <div>
+            <strong>Admin</strong><br>
+            <small>School Administrator</small>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <div class="box">
+        <div class="mainbox">
+            <p class="date">Jan 18, 2026</p>
+            <p class="welcome">Welcome, Admin! <br> <span>Let’s Manage the School</span></p>
+        </div>
+        <div class="img">
+            <img src="./img/adminpic.png" alt="welcome-img">
+        </div>
+    </div>
+    <!-- Home Section -->
+    <div id="home" class="section active">
+        <div class="stats">
+            <div class="stat-card">
+                <i class="fas fa-school"></i>
+                <h3>10</h3>
+                <p>Total Classes</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3>500</h3>
+                <p>Total Students</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>50</h3>
+                <p>Total Teachers</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-dollar-sign"></i>
+                <h3>$100,000</h3>
+                <p>Total Fees Collected</p>
+            </div>
+        </div>
+           <!-- Charts -->
+        <div class="charts">
+            <div class="chart-card">
+                <h3>Management Value</h3>
+                <canvas id="lineChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Attendance Overview</h3>
+                <canvas id="doughnutChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Subject Tasks and Top Students in Flex -->
+         <div class="flex">
+    <!-- Subject Tasks -->
+    <div class="subject-tasks">
+        <h3>Subject Task</h3>
+        <div class="bar">
+            <p>Mathematics</p>
+            <div class="bar-bg"><div class="bar-fill" style="width: 80%; background-color:#4f46e5;"></div></div>
+        </div>
+        <div class="bar">
+            <p>Physics</p>
+            <div class="bar-bg"><div class="bar-fill" style="width: 60%; background-color:#16a34a;"></div></div>
+        </div>
+        <div class="bar">
+            <p>English</p>
+            <div class="bar-bg"><div class="bar-fill" style="width: 90%; background-color:#f59e0b;"></div></div>
+        </div>
+        <div class="bar">
+            <p>Chemistry</p>
+            <div class="bar-bg"><div class="bar-fill" style="width: 75%; background-color:#8107ec;"></div></div>
+        </div>
+        <div class="bar">
+            <p>Economics</p>
+            <div class="bar-bg"><div class="bar-fill" style="width: 70%; background-color:#df10b6;"></div></div>
+        </div>
+        <div class="bar">
+            <p>Account</p>
+            <div class="bar-bg"><div class="bar-fill" style="width: 69%; background-color:#cd3e13;"></div></div>
+        </div>
+    </div>
+
+    <!-- Top Students -->
+    <div class="top-students">
+        <h3>Top Students</h3>
+        <ul>
+            <li><i class="fas fa-user"></i>Asmita Dahal</li>
+            <li><i class="fas fa-user"></i>Asmita Adhikari</li>
+            <li><i class="fas fa-user"></i> Ankita Pokharel</li>
+            <li><i class="fas fa-user"></i> Bhumika Regmi</li>
+            <li><i class="fas fa-user"></i> Aakriti Adhikari</li>
+            <li><i class="fas fa-user"></i> Isha Subedi</li>
+        </ul>
+    </div>
+</div>
+    </main>
+</div>
+
+<script>
+    // Line Chart
+    const lineCtx = document.getElementById('lineChart').getContext('2d');
+    const lineChart = new Chart(lineCtx, {
+        type: 'line',
+        data: {
+            labels: ['Week1','Week2','Week3','Week4','Week5','Week6'],
+            datasets: [{
+                label: 'Attendance',
+                data: [80, 90, 85, 95, 88, 92],
+                borderColor: '#4f46e5',
+                backgroundColor: 'rgba(79,70,229,0.2)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: { responsive:true }
+    });
+
+    // Doughnut Chart
+    const doughnutCtx = document.getElementById('doughnutChart').getContext('2d');
+    const doughnutChart = new Chart(doughnutCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Present','Absent'],
+            datasets: [{
+                data: [75,25],
+                backgroundColor: ['#4f46e5','#f97316']
+            }]
+        },
+        options: { responsive:true }
+    });
+</script>
+    
+       
+
+</body>
+</html>

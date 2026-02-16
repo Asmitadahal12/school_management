@@ -1,0 +1,356 @@
+/* RESET AND BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: #111827;
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.nav a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    color: #c7d2fe;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: 0.25s;
+}
+
+.nav a:hover, .nav a.active {
+    background: #4338ca;
+    color: white;
+    transform: translateX(5px);
+}
+
+.logout {
+    position: absolute;
+    margin-top: 120px;
+    width: 80%;
+    background: #251b1b;
+    color: white !important;
+    text-align: center;
+}
+/* HEADER */
+.header {
+    margin-left: 260px;
+    background: hsla(235, 58%, 27%, 0.95);
+    padding: 20px 30px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    border-radius: 18px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.header-left h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #fafafa;
+}
+
+.header-left p {
+    color: #c8c8c9;
+    margin-top: 5px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search {
+    padding: 12px 16px;
+    border-radius: 25px;
+    border: 1px solid #e2e8f0;
+    width: 250px;
+    font-size: 14px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f7fafc;
+    padding: 8px 16px;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.profile img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile strong {
+    font-size: 14px;
+    color: #2d3748;
+}
+
+.profile small {
+    color: #718096;
+}
+
+/* MAIN */
+.main {
+    margin-left: 280px;
+    padding: 40px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* CARDS */
+.add-card, .list-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.add-card:hover, .list-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 15px;
+}
+
+.card-header i {
+    font-size: 24px;
+    color: #667eea;
+}
+
+.card-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.count {
+    margin-left: auto;
+    background: #667eea;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* PENDING GRID */
+.pending-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.pending-card {
+    background: #fef3c7;
+    border-radius: 15px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid #f59e0b;
+}
+
+.pending-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.pending-card .attendance-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 8px;
+}
+
+.pending-card .attendance-info p {
+    font-size: 14px;
+    color: #718096;
+    margin: 4px 0;
+}
+
+.pending-card .attendance-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.pending-card .btn-edit, .pending-card .btn-publish, .pending-card .btn-delete {
+    background: none;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pending-card .btn-edit {
+    color: #667eea;
+}
+
+.pending-card .btn-edit:hover {
+    background: #667eea;
+    color: white;
+}
+
+.pending-card .btn-publish {
+    color: #10b981;
+}
+
+.pending-card .btn-publish:hover {
+    background: #10b981;
+    color: white;
+}
+
+.pending-card .btn-delete {
+    color: #e53e3e;
+}
+
+.pending-card .btn-delete:hover {
+    background: #e53e3e;
+    color: white;
+}
+
+/* ATTENDANCE GRID */
+.attendance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.attendance-card {
+    background: #f8fafc;
+    border-radius: 15px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.attendance-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.attendance-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 8px;
+}
+
+.attendance-info p {
+    font-size: 14px;
+    color: #718096;
+    margin: 4px 0;
+}
+
+.status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.status.published {
+    background: #10b981;
+    color: white;
+}
+
+.attendance-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-unpublish {
+    background: none;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #f59e0b;
+}
+
+.btn-unpublish:hover {
+    background: #f59e0b;
+    color: white;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 1024px) {
+    .pending-grid, .attendance-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .main, .header {
+        margin-left: 0;
+    }
+    .header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    .header-right {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .search {
+        width: 100%;
+    }
+    .pending-card, .attendance-card {
+        text-align: center;
+    }
+    .attendance-actions {
+        justify-content: center;
+    }
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./child_fee.css">
+    <title>Complain - Parents Dashboard</title>
+</head>
+<body>
+    <div class="flex">
+        <!-- SIDEBAR -->
+        <div class="sidebox">
+            <div class="sidebar">
+                <a href="./parentsdb.html">Dashboard</a>
+                <a href="./child_subjects.html">View Child's Subject</a>
+                <a href="./teachers.html">Teacher</a>
+                <a href="./homeworks.html">Child's HomeWork</a>
+                <a href="./attendance.html">View Child's Attendance</a>
+                <a href="./result_section.html">View Child's Result</a>
+                <a href="./notice.html">View Notice</a>
+                <a href="./child_fee.html">Child's Fee</a>
+                <a href="./complain.html">Complain</a>
+                <a href="#" class="Logout">Logout</a>
+            </div>
+        </div>
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="search">
+                <input type="search" placeholder="Search..." id="search">
+            </div>
+            <div class="pro">
+                <div class="pimg">
+                    <img src="./img/logo.png" alt="profilepic">
+                </div>
+                <div class="pname">
+                    <h5>Bhesha Raj Pokharel <br><span>Parent of Ankita (4th sem)</span></h5>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="fee-section">
+            <h2 class="hw-title">Fee Info</h2>
+
+            <div class="fee-cards">
+                <!-- Total Fee Card -->
+                <div class="fee-card total-fee">
+                    <div class="icon"><i class="fa-solid fa-coins"></i></div>
+                    <h3>Rs 30,000</h3>
+                    <p>Total Fee</p>
+                    <p class="info">Next Due: 15 Feb 2026</p>
+                </div>
+
+                <!-- Paid Fee Card -->
+                <div class="fee-card paid-fee">
+                    <div class="icon"><i class="fa-solid fa-check-double"></i></div>
+                    <h3>Rs 10,000</h3>
+                    <p>Paid Fee</p>
+                    <p class="info">Last Paid: 01 Feb 2026</p>
+                </div>
+
+                <!-- Due Fee Card -->
+                <div class="fee-card due-fee">
+                    <div class="icon"><i class="fa-solid fa-spinner"></i></div>
+                    <h3>Rs 20,000</h3>
+                    <p>Due Fee</p>
+                    <p class="info">Remaining Installments: 2</p>
+                </div>
+
+                <div class="fee-card fine-fee">
+                    <div class="icon"><i class="fa-solid fa-clock"></i></div>
+                    <h3>Rs 200</h3>
+                    <p>Fine Fee</p>
+                    <p class="info">Fine: 200</p>
+                </div>
+            </div>
+
+            <!-- Fee Progress -->
+            <div class="fee-progress">
+                <h4>Payment Progress</h4>
+                <div class="progress-bar">
+                    <div class="progress-filled" style="width: 33%;"></div>
+                </div>
+                <p>33% Paid | 67% Due</p>
+            </div>
+
+            <!-- Recent Payments Table -->
+            <div class="recent-payments">
+                <h4>Recent Payments</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Mode</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>01 Feb 2026</td>
+                            <td>Rs 5,000</td>
+                            <td>Online</td>
+                            <td>Paid</td>
+                        </tr>
+                        <tr>
+                            <td>20 Jan 2026</td>
+                            <td>Rs 5,000</td>
+                            <td>Cash</td>
+                            <td>Paid</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
